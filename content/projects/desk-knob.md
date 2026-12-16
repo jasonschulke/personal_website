@@ -1,15 +1,19 @@
 ---
-name: "Desk Knob"
-title: "Desk Knob - A Volume Knob for My Mac"
-summary: "An ESP32 rotary knob on my desk that controls my Mac's volume, mic, and media through Home Assistant."
-description: "A rotary display on my desk that controls my Mac's volume, mic, and media, and lets me answer Claude Code's permission requests."
-date: 2026-10-01
+name: Desk Knob
+summary: An ESP32 rotary knob on my desk that controls my Mac's volume, mic, and media through Home Assistant.
+description: A rotary display on my desk that controls my Mac's volume, mic, and media, and lets me answer Claude Code's permission requests.
+title: Desk Knob - A Volume Knob for My Mac
+date: 2026-09-01
 tag: Hardware
-cover: /images/projects/desk-knob/desk_knob_cover.webp
+badge: ''
 page: markdown
+cover: /images/projects/desk-knob/desk_knob_cover.webp
+intro: "A small rotary display on my desk that controls my Mac mini: volume, mute, the mic, audio output, and whatever is playing. It's an ESP32-S3 rotary knob with a round 2.1-inch touchscreen, the Elecrow CrowPanel, running ESPHome, and it reaches the Mac through Home Assistant."
+hero: ''
+heroAlt: ''
+icon: ''
+embed: ''
 accent: amber
-intro: |-
-  A small rotary display on my desk that controls my Mac mini: volume, mute, the mic, audio output, and whatever is playing. It's an ESP32-S3 rotary knob with a round 2.1-inch touchscreen, the Elecrow CrowPanel, running ESPHome, and it reaches the Mac through Home Assistant.
 ---
 
 ![The desk knob on its stand: a round touchscreen inside a black dial, showing four tiles for Mic, Output, Focus, and Lock](/images/projects/desk-knob/desk_knob_cover.webp "The knob on my desk, showing the Desk page.")
