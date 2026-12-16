@@ -1,19 +1,15 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { type MetadataRoute } from 'next'
+import { getAllProjects } from '@/lib/projects'
 
 export const dynamic = 'force-static'
 
 const baseUrl = 'https://jasonschulke.com'
 
-// Every folder in src/app/projects that has its own page.tsx is a project page,
-// so new project pages show up here without editing this file.
+// Every project entry with a page, Markdown or code, is in the sitemap.
 function projectPaths() {
-  const projectsDir = path.join(process.cwd(), 'src/app/projects')
-  return fs
-    .readdirSync(projectsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(projectsDir, entry.name, 'page.tsx')))
-    .map((entry) => `/projects/${entry.name}`)
+  return getAllProjects()
+    .filter((project) => project.page !== 'none')
+    .map((project) => `/projects/${project.slug}`)
     .sort()
 }
 
