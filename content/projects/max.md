@@ -1,20 +1,22 @@
 ---
-name: "Max"
-title: "Max - A Full-Width Dock for macOS"
-summary: "A macOS menu bar app that turns the Dock into a full-width bar, like the Windows taskbar, by drawing over Apple's Dock."
-description: "A macOS menu bar app that turns the Dock into a full-width bar by drawing over Apple's Dock, which keeps handling every click, menu, and drag underneath."
-date: 2026-11-01
+name: Max
+summary: A macOS menu bar app that turns the Dock into a full-width bar, like the Windows taskbar, by drawing over Apple's Dock.
+description: A macOS menu bar app that turns the Dock into a full-width bar by drawing over Apple's Dock, which keeps handling every click, menu, and drag underneath.
+title: Max - A Full-Width Dock for macOS
+date: 2026-10-01
 tag: Apps
-cover: /images/projects/max/max_hero.webp
+badge: ''
 page: markdown
-accent: indigo
-icon: /images/projects/max/max_icon.webp
-hero: /images/projects/max/max_hero.webp
-heroAlt: "A MacBook with Max's full-width bar across the bottom of the screen"
+cover: /images/projects/max/max_hero.webp
 intro: |-
   A macOS menu bar app that turns the Dock into one bar across the full width of the screen, like the Windows taskbar. It covers Apple's floating Dock and redraws its icons edge to edge, while the real Dock keeps doing all the work underneath. Its settings cover the Dock's size and look, which display it stays on, how it's arranged, and even the corners of every window.
 
   [View on GitHub →](https://github.com/jasonschulke/max)
+hero: /images/projects/max/max_hero.webp
+heroAlt: A MacBook with Max's full-width bar across the bottom of the screen
+icon: /images/projects/max/max_icon.webp
+embed: ''
+accent: indigo
 ---
 
 ## Why I Built This
