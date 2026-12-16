@@ -1,17 +1,19 @@
 ---
-name: "Cardboard Co"
-title: "Cardboard Co - Building & Testing a Local Service Business"
-summary: "An exercise in building an idea, brand, and testing product-market fit with a hyperlocal recycling service in Austin, TX."
-description: "A case study in building a brand from scratch and testing product-market fit for a hyperlocal cardboard recycling service in Austin, TX."
-date: 2026-02-02
+name: Cardboard Co
+summary: An exercise in building an idea, brand, and testing product-market fit with a hyperlocal recycling service in Austin, TX.
+description: A case study in building a brand from scratch and testing product-market fit for a hyperlocal cardboard recycling service in Austin, TX.
+title: Cardboard Co - Building & Testing a Local Service Business
+date: 2026-03-01
+tag: ''
 badge: pilot
-cover: /images/projects/cardboard-co/urban-billboard-mockup.webp
 page: markdown
-accent: indigo
+cover: /images/projects/cardboard-co/urban-billboard-mockup.webp
+intro: An exercise in building an idea, a brand, and testing product-market fit. [Cardboard Co](https://justcardboard.co) is a hyperlocal recycling pickup service in Austin, TX, currently running as a pilot in three neighborhoods.
 hero: /images/projects/cardboard-co/urban-billboard-mockup.webp
-heroAlt: "Cardboard Co billboard mockup"
-intro: |-
-  An exercise in building an idea, a brand, and testing product-market fit. [Cardboard Co](https://justcardboard.co) is a hyperlocal recycling pickup service in Austin, TX, currently running as a pilot in three neighborhoods.
+heroAlt: Cardboard Co billboard mockup
+icon: ''
+embed: ''
+accent: indigo
 ---
 
 ## The Hypothesis
