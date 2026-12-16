@@ -4,6 +4,8 @@ title: "Cardboard Co - Building & Testing a Local Service Business"
 summary: "An exercise in building an idea, brand, and testing product-market fit with a hyperlocal recycling service in Austin, TX."
 description: "A case study in building a brand from scratch and testing product-market fit for a hyperlocal cardboard recycling service in Austin, TX."
 date: 2026-02-02
+published: 2026-02-11
+updated: 2026-09-16
 badge: pilot
 cover: /images/projects/cardboard-co/urban-billboard-mockup.webp
 page: markdown

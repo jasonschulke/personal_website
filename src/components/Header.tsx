@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
@@ -14,7 +13,6 @@ import {
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import avatarImage from '@/images/jason.png'
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -210,10 +208,12 @@ function AvatarContainer({
 }
 
 function Avatar({
+  src,
   large = false,
   className,
   ...props
 }: Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> & {
+  src: string
   large?: boolean
 }) {
   return (
@@ -223,21 +223,22 @@ function Avatar({
       className={clsx(className, 'pointer-events-auto')}
       {...props}
     >
-      <Image
-        src={avatarImage}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
         alt=""
-        sizes={large ? '4rem' : '2.25rem'}
+        width={large ? 64 : 36}
+        height={large ? 64 : 36}
         className={clsx(
           'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',
           large ? 'h-16 w-16' : 'h-9 w-9',
         )}
-        priority
       />
     </Link>
   )
 }
 
-export function Header() {
+export function Header({ avatar }: { avatar: string }) {
   return (
     <header
       className="pointer-events-none relative z-50 flex flex-none flex-col"
@@ -249,7 +250,7 @@ export function Header() {
           <div className="relative flex gap-4">
             <div className="flex flex-1">
               <AvatarContainer>
-                <Avatar />
+                <Avatar src={avatar} />
               </AvatarContainer>
             </div>
             <div className="flex flex-1 justify-end md:justify-center">

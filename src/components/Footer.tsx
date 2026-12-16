@@ -38,7 +38,7 @@ function ExternalNavLink({
   )
 }
 
-export function Footer() {
+export function Footer({ name }: { name: string }) {
   return (
     <footer className="mt-32 flex-none">
       <ContainerOuter>
@@ -51,8 +51,7 @@ export function Footer() {
                 <NavLink href="/projects">Projects</NavLink>
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Jason Schulke. All rights
-                reserved.
+                &copy; {`${new Date().getFullYear()} ${name}. All rights reserved.`}
               </p>
             </div>
           </ContainerInner>

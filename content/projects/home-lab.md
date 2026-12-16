@@ -4,6 +4,8 @@ title: "Home Lab Dashboard - One Page for the Whole Server"
 summary: "A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network."
 description: "A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network."
 date: 2026-07-01
+published: 2026-11-16
+updated: 2026-11-16
 tag: Tools
 cover: /images/projects/home-lab/home_lab_dashboard.webp
 page: markdown

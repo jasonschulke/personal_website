@@ -1,7 +1,10 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { getSite } from '@/lib/content'
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const site = getSite()
+
   return (
     <>
       <div className="fixed inset-0 flex justify-center sm:px-8">
@@ -10,9 +13,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       <div className="relative flex w-full flex-col">
-        <Header />
+        <Header avatar={site.avatar} />
         <main className="flex-auto">{children}</main>
-        <Footer />
+        <Footer name={site.name} />
       </div>
     </>
   )

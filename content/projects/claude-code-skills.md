@@ -3,6 +3,8 @@ name: "Claude Code Skills"
 summary: "A suite of complementary Claude Code skills for managing project context, progress, and releases."
 description: "A suite of complementary Claude Code skills for managing project context, progress, and releases. These skills work together to streamline documentation and version control workflows."
 date: 2026-01-01
+published: 2026-02-17
+updated: 2026-07-14
 tag: Tools
 cover: /images/projects/claude-code-skills/hero.webp
 page: markdown

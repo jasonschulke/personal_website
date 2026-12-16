@@ -4,6 +4,8 @@ title: "Desk Knob - A Volume Knob for My Mac"
 summary: "An ESP32 rotary knob on my desk that controls my Mac's volume, mic, and media through Home Assistant."
 description: "A rotary display on my desk that controls my Mac's volume, mic, and media, and lets me answer Claude Code's permission requests."
 date: 2026-10-01
+published: 2026-11-16
+updated: 2026-11-16
 tag: Hardware
 cover: /images/projects/desk-knob/desk_knob_cover.webp
 page: markdown

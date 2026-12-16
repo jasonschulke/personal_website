@@ -2,19 +2,23 @@ import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { getSite } from '@/lib/content'
 
 import '@/styles/tailwind.css'
 
 const siteUrl = 'https://jasonschulke.com'
 
+// The name, tagline and description are in content/site.yml. Edit them at /admin.
+const site = getSite()
+const defaultTitle = `${site.name} - ${site.tagline}`
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: '%s - Jason Schulke',
-    default: 'Jason Schulke - Operations & CX Leader',
+    template: `%s - ${site.name}`,
+    default: defaultTitle,
   },
-  description:
-    'I design operational and customer-facing systems for complex products, focusing on reducing friction, improving clarity, and enabling better decisions at scale.',
+  description: site.description,
   keywords: [
     'Solutions Architect',
     'Customer Education',
@@ -24,31 +28,29 @@ export const metadata: Metadata = {
     'Austin',
     'Texas',
   ],
-  authors: [{ name: 'Jason Schulke', url: siteUrl }],
-  creator: 'Jason Schulke',
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
     // './' resolves to each page's own URL
     url: './',
-    siteName: 'Jason Schulke',
-    title: 'Jason Schulke - Operations & CX Leader',
-    description:
-      'I design operational and customer-facing systems for complex products, focusing on reducing friction, improving clarity, and enabling better decisions at scale.',
+    siteName: site.name,
+    title: defaultTitle,
+    description: site.description,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Jason Schulke',
+        alt: site.name,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jason Schulke - Operations & CX Leader',
-    description:
-      'I design operational and customer-facing systems for complex products, focusing on reducing friction, improving clarity, and enabling better decisions at scale.',
+    title: defaultTitle,
+    description: site.description,
     images: ['/og-image.png'],
   },
   robots: {
