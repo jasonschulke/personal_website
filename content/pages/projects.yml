@@ -1,9 +1,9 @@
-title: Projects
-intro: A mix of things I've built and I've written, including apps, automations, tools, and articles on building systems that scale.
-description: Things I've built and written, from side projects and pilots to essays on product education and operations.
+menuLabel: Projects
+title: Personal Projects
+intro: A mix of what I've built and I've written, including apps, automations, tools, and articles on building systems that scale.
+description: A mix of what I've built and I've written, including apps, automations, tools, and articles on building systems that scale.
 writingTitle: Product Education
 writingIntro: Essays on product education, support operations, and building systems that scale, published on my Substack newsletter, Product Education.
-updated: '2026-11-16'
-menuLabel: Projects
 allFilterLabel: All
 writingFilterLabel: Writing
+updated: 2026-12-16
