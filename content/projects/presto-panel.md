@@ -1,17 +1,21 @@
 ---
-name: "Presto Panel"
-title: "Presto Panel - A Dot-Matrix Sonos Controller"
-summary: "A touchscreen Sonos controller for my turntable, built on a Pimoroni Presto and drawn entirely in dots."
-description: "A touchscreen Sonos controller for my turntable, built on a Pimoroni Presto and drawn entirely in dots."
-date: 2026-10-02
+name: Presto Panel
+summary: A touchscreen Sonos controller for my turntable, built on a Pimoroni Presto and drawn entirely in dots.
+description: A touchscreen Sonos controller for my turntable, built on a Pimoroni Presto and drawn entirely in dots.
+title: Presto Panel - A Dot-Matrix Sonos Controller
+date: 2026-09-01
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-16
 tag: Hardware
-cover: /images/projects/presto-panel/presto_cover.webp
+badge: ''
 page: markdown
+cover: /images/projects/presto-panel/presto_cover.webp
+intro: 'A small touchscreen that controls the Sonos speakers my turntable plays through. It runs on a Pimoroni Presto, talks to Home Assistant, and draws everything in dots: the clock, the volume ring, the album art, and a spinning record.'
+hero: ''
+heroAlt: ''
+icon: ''
+embed: ''
 accent: orange
-intro: |-
-  A small touchscreen that controls the Sonos speakers my turntable plays through. It runs on a Pimoroni Presto, talks to Home Assistant, and draws everything in dots: the clock, the volume ring, the album art, and a spinning record.
 ---
 
 ![Three Presto screens side by side: a volume ring reading 42, a spinning record drawn in dots, and album art for Harvest Moon by Neil Young](/images/projects/presto-panel/presto_cover.webp "Volume, the record, and now playing. These are renders from the simulator.")

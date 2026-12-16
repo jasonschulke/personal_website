@@ -1,20 +1,24 @@
 ---
-name: "iterator..."
-title: "iterator... - Birthday Calendar Events"
-summary: "A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title."
-description: "A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title."
-date: 2026-09-01
+name: iterator...
+summary: A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title.
+description: A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title.
+title: iterator... - Birthday Calendar Events
+date: 2026-07-01
 published: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-16
 tag: Tools
-cover: /images/projects/iterator/iterator_hero.webp
+badge: ''
 page: markdown
-accent: orange
-embed: /projects/iterator/index.html
+cover: /images/projects/iterator/iterator_hero.webp
 intro: |-
   A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title.
 
   [Open the app →](/projects/iterator/index.html)
+hero: ''
+heroAlt: ''
+icon: ''
+embed: /projects/iterator/index.html
+accent: orange
 ---
 
 ![The iterator desk calendar with an event filled in](/images/projects/iterator/iterator_desk.webp "Filling in a birthday. The left page shows exactly what will land on the calendar.")

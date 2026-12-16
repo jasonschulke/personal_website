@@ -1,17 +1,21 @@
 ---
-name: "Home Lab Dashboard"
-title: "Home Lab Dashboard - One Page for the Whole Server"
-summary: "A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network."
-description: "A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network."
-date: 2026-07-01
+name: Home Lab Dashboard
+summary: 'A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network.'
+description: 'A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network.'
+title: Home Lab Dashboard - One Page for the Whole Server
+date: 2026-06-01
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-16
 tag: Tools
-cover: /images/projects/home-lab/home_lab_dashboard.webp
+badge: ''
 page: markdown
+cover: /images/projects/home-lab/home_lab_dashboard.webp
+intro: 'A dashboard for the server in my house. It started as a stock Homepage install and grew into its own thing: a single health score, a short list of what needs attention, every service and device, and a map of the network.'
+hero: ''
+heroAlt: ''
+icon: ''
+embed: ''
 accent: indigo
-intro: |-
-  A dashboard for the server in my house. It started as a stock Homepage install and grew into its own thing: a single health score, a short list of what needs attention, every service and device, and a map of the network.
 ---
 
 ![The Home Lab dashboard: a health score of 95 with a day of history, summary tiles for containers, storage, backups and smart home devices, a grid of services, and a side rail listing what needs attention and recent activity](/images/projects/home-lab/home_lab_dashboard.webp "The dashboard: one score, a summary, and what needs a look.")
