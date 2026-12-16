@@ -1,0 +1,126 @@
+# Sveltia CMS settings: https://sveltiacms.app/en/docs
+# Each save is a commit to the main branch, which publishes the site.
+
+backend:
+  name: github
+  repo: jasonschulke/personal_website
+  branch: main
+  # Sign in with a GitHub personal access token (see the pull request for
+  # how to make one). Remove this line once OAuth sign-in is set up.
+  auth_methods: [token]
+  commit_messages:
+    create: "Add project: {{slug}}"
+    update: "Update project: {{slug}}"
+    delete: "Remove project: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+# Uploaded images go to public/images/projects and are linked as /images/projects/...
+media_folder: public/images/projects
+public_folder: /images/projects
+
+# Shrink photos and screenshots on upload: WebP, at most 2048px wide or tall.
+# Animated GIFs are uploaded as they are.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: >-
+      Each project is a card on the Projects page, and usually its own page.
+      Write the page in Markdown below the fields. "## Heading" starts a section.
+      Under a "Tech Stack" heading, a bulleted list becomes tags; under
+      "What I Learned", it becomes check marks. Give an image a caption by adding
+      it in quotes after the image link. Add #medium, #phone or #natural to an
+      image link to show it smaller or at its own size.
+    folder: content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    sortable_fields:
+      fields: [date, name]
+      default:
+        field: date
+        direction: descending
+    view_filters:
+      - { label: Apps, field: tag, pattern: Apps }
+      - { label: Tools, field: tag, pattern: Tools }
+      - { label: Hardware, field: tag, pattern: Hardware }
+      - { label: Coming soon, field: badge, pattern: soon }
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: summary
+        label: Card text
+        widget: text
+        hint: One or two sentences for the card on the Projects page.
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: Shown in search results and link previews. Leave empty to use the card text.
+      - name: title
+        label: Browser tab title
+        widget: string
+        required: false
+        hint: For search results, like "Moove - Personal Workout Tracking PWA". Leave empty to use the name.
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        hint: Only the month and year are shown. Projects are listed newest first.
+      - name: tag
+        label: Filter tag
+        widget: select
+        options: [Apps, Tools, Hardware]
+        required: false
+      - name: badge
+        label: Badge
+        widget: select
+        required: false
+        options:
+          - { label: Soon (shown in the upcoming row), value: soon }
+          - { label: Pilot, value: pilot }
+      - name: page
+        label: Page
+        widget: select
+        default: markdown
+        options:
+          - { label: "Page from the text below", value: markdown }
+          - { label: "Card only, no page", value: none }
+          - { label: "Page is code in the repo (don't pick this for new projects)", value: custom }
+      - name: cover
+        label: Card image
+        widget: image
+        required: false
+        hint: Shown cropped to 16:9 on the card.
+      - name: intro
+        label: Intro
+        widget: markdown
+        required: false
+        minimal: true
+        hint: The text under the project's name. Leave empty to use the description.
+      - { name: hero, label: Top image, widget: image, required: false }
+      - { name: heroAlt, label: Top image description, widget: string, required: false, hint: For screen readers. }
+      - { name: icon, label: App icon, widget: image, required: false }
+      - name: embed
+        label: Embedded app
+        widget: string
+        required: false
+        hint: Path to an app in public/ to show in a frame, like /projects/buckets/index.html.
+      - name: accent
+        label: Accent color
+        widget: select
+        default: indigo
+        options: [indigo, amber, orange]
+      - { name: body, label: Page, widget: markdown, required: false }

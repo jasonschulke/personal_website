@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Container } from '@/components/Container'
-import { ProjectDate } from '@/components/ProjectDate'
 import {
   zapierPlans,
   makePlans,
@@ -357,7 +356,8 @@ export default function ZapOrMake() {
           </Link>
           .
         </p>
-        <ProjectDate slug="zapier-or-make" />
+        {/* This page is still code, so its date lives here. The card's date is in content/projects/zapier-or-make.md. */}
+        <p className="mt-3 text-sm font-medium text-zinc-500 dark:text-zinc-400">November 2025</p>
       </header>
       <div className="mt-12">
         <Calculator />

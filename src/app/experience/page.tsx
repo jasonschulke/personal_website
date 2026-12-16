@@ -1,6 +1,7 @@
 import { type Metadata } from 'next'
 
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { pageMetadata } from '@/lib/metadata'
 import { WorkHistory, type WorkRole } from '@/components/WorkHistory'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,16 +12,11 @@ import austinStoneLogo from '@/images/ascc.png'
 import habitatLogo from '@/images/habitat.png'
 import makeLogo from '@/images/make_logo.png'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Experience',
   description:
     'My professional journey through operations, customer support and education, scalable systems design, and software development.',
-  openGraph: {
-    title: 'Experience - Jason Schulke',
-    description:
-      'My professional journey through operations, customer support and education, scalable systems design, and software development.',
-  },
-}
+})
 
 const workHistory: WorkRole[] = [
   {
