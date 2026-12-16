@@ -96,6 +96,7 @@ export type Testimonial = {
 }
 
 export type HomePage = {
+  menuLabel: string
   heading: string
   intro: string
   heroImage?: string
@@ -113,6 +114,7 @@ export function getHomePage(): HomePage {
   const file = 'pages/home.yml'
   const data = readYaml(file)
   return {
+    menuLabel: optional(data, 'menuLabel') ?? 'Home',
     heading: text(data, 'heading', file),
     intro: optional(data, 'intro') ?? '',
     heroImage: optional(data, 'heroImage'),
@@ -138,6 +140,7 @@ export function getHomePage(): HomePage {
 }
 
 export type ExperiencePage = {
+  menuLabel: string
   title: string
   intro: string
   description: string
@@ -150,6 +153,7 @@ export function getExperiencePage(): ExperiencePage {
   const data = readYaml(file)
   const intro = optional(data, 'intro') ?? ''
   return {
+    menuLabel: optional(data, 'menuLabel') ?? text(data, 'title', file),
     title: text(data, 'title', file),
     intro,
     description: optional(data, 'description') ?? intro,
@@ -159,11 +163,14 @@ export function getExperiencePage(): ExperiencePage {
 }
 
 export type ProjectsPage = {
+  menuLabel: string
   title: string
   intro: string
   description: string
   writingTitle: string
   writingIntro: string
+  allFilterLabel: string
+  writingFilterLabel: string
   updated?: string
 }
 
@@ -172,11 +179,14 @@ export function getProjectsPage(): ProjectsPage {
   const data = readYaml(file)
   const intro = optional(data, 'intro') ?? ''
   return {
+    menuLabel: optional(data, 'menuLabel') ?? text(data, 'title', file),
     title: text(data, 'title', file),
     intro,
     description: optional(data, 'description') ?? intro,
     writingTitle: optional(data, 'writingTitle') ?? '',
     writingIntro: optional(data, 'writingIntro') ?? '',
+    allFilterLabel: optional(data, 'allFilterLabel') ?? 'All',
+    writingFilterLabel: optional(data, 'writingFilterLabel') ?? 'Writing',
     updated: dateString(data.updated),
   }
 }
@@ -258,4 +268,16 @@ export function getCertifications(): Certification[] {
       }
     })
     .sort((a, b) => Number(b.year) - Number(a.year) || a.position - b.position || a.name.localeCompare(b.name))
+}
+
+export type NavItem = { href: string; label: string }
+
+// The menu at the top and bottom of every page. The labels are each page's
+// "Menu label"; the addresses are fixed because each page is code.
+export function getNavigation(): NavItem[] {
+  return [
+    { href: '/', label: getHomePage().menuLabel },
+    { href: '/experience', label: getExperiencePage().menuLabel },
+    { href: '/projects', label: getProjectsPage().menuLabel },
+  ]
 }

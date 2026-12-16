@@ -263,6 +263,7 @@ collections:
         label: Home page
         file: content/pages/home.yml
         fields:
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /.' }
           - { name: heading, label: Heading, widget: text }
           - name: intro
             label: Intro
@@ -306,7 +307,8 @@ collections:
         label: Experience page
         file: content/pages/experience.yml
         fields:
-          - { name: title, label: Title, widget: string }
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /experience.' }
+          - { name: title, label: Title, widget: string, hint: The large heading on the page and the browser tab title. }
           - { name: intro, label: Intro, widget: text }
           - { name: description, label: Description, widget: text, required: false, hint: Shown in search results and link previews. Leave empty to use the intro. }
           - { name: certificationsTitle, label: Certifications card title, widget: string }
@@ -321,11 +323,14 @@ collections:
         label: Projects page
         file: content/pages/projects.yml
         fields:
-          - { name: title, label: Title, widget: string }
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /projects.' }
+          - { name: title, label: Title, widget: string, hint: 'The large heading on the page and the browser tab title, like "Personal Projects".' }
           - { name: intro, label: Intro, widget: text }
           - { name: description, label: Description, widget: text, required: false, hint: Shown in search results and link previews. Leave empty to use the intro. }
           - { name: writingTitle, label: Writing heading, widget: string, hint: Above the list of Substack articles. }
           - { name: writingIntro, label: Writing intro, widget: text }
+          - { name: allFilterLabel, label: '"All" filter button', widget: string, default: All }
+          - { name: writingFilterLabel, label: '"Writing" filter button', widget: string, default: Writing }
           - name: updated
             label: Last updated
             widget: datetime

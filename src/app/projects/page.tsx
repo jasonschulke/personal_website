@@ -182,6 +182,8 @@ export default function Projects() {
       </header>
 
       <ProjectFilter
+        allLabel={page.allFilterLabel}
+        writingLabel={page.writingFilterLabel}
         tags={[...tagsInUse]}
         upcoming={upcomingProjects.map((project) => ({
           key: project.slug,

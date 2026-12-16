@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { ContainerInner, ContainerOuter } from '@/components/Container'
+import { type NavItem } from '@/lib/content'
 
 function NavLink({
   href,
@@ -38,7 +39,7 @@ function ExternalNavLink({
   )
 }
 
-export function Footer({ name }: { name: string }) {
+export function Footer({ name, nav }: { name: string; nav: NavItem[] }) {
   return (
     <footer className="mt-32 flex-none">
       <ContainerOuter>
@@ -46,9 +47,11 @@ export function Footer({ name }: { name: string }) {
           <ContainerInner>
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/">Home</NavLink>
-                <NavLink href="/experience">Experience</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
+                {nav.map((item) => (
+                  <NavLink key={item.href} href={item.href}>
+                    {item.label}
+                  </NavLink>
+                ))}
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 &copy; {`${new Date().getFullYear()} ${name}. All rights reserved.`}
