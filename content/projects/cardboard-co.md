@@ -5,7 +5,7 @@ description: A case study in building a brand from scratch and testing product-m
 title: Cardboard Co - Building & Testing a Local Service Business
 date: 2026-03-01
 tag: ''
-badge: pilot
+badge: ''
 page: markdown
 cover: /images/projects/cardboard-co/urban-billboard-mockup.webp
 intro: An exercise in building an idea, a brand, and testing product-market fit. [Cardboard Co](https://justcardboard.co) is a hyperlocal recycling pickup service in Austin, TX, currently running as a pilot in three neighborhoods.
