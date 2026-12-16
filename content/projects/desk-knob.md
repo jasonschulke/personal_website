@@ -4,6 +4,8 @@ summary: An ESP32 rotary knob on my desk that controls my Mac's volume, mic, and
 description: A rotary display on my desk that controls my Mac's volume, mic, and media, and lets me answer Claude Code's permission requests.
 title: Desk Knob - A Volume Knob for My Mac
 date: 2026-09-01
+published: 2026-11-16
+updated: 2026-12-16
 tag: Hardware
 badge: ''
 page: markdown

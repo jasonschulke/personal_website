@@ -4,6 +4,8 @@ title: "Ad Mute - Muting Disney+ Ads with Home Assistant"
 summary: "A Home Assistant automation that mutes the TV during Disney+ ads by watching how the playback position behaves."
 description: "A Home Assistant automation that mutes the TV during Disney+ ad breaks by watching how the playback position behaves."
 date: 2026-08-01
+published: 2026-11-16
+updated: 2026-11-16
 tag: Tools
 cover: /images/projects/ad-mute/ad_mute_hero.webp
 page: markdown

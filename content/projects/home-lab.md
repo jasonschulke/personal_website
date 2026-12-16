@@ -4,6 +4,8 @@ summary: 'A custom dashboard for my home server: a health score, what needs atte
 description: 'A custom dashboard for my home server: a health score, what needs attention, every service and device, and a map of the network.'
 title: Home Lab Dashboard - One Page for the Whole Server
 date: 2026-06-01
+published: 2026-11-16
+updated: 2026-12-16
 tag: Tools
 badge: ''
 page: markdown

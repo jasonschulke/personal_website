@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Image, { StaticImageData } from 'next/image'
 
 export interface TestimonialSlide {
   type: 'testimonial'
@@ -9,14 +8,16 @@ export interface TestimonialSlide {
   author: string
   authorTitle?: string
   authorUrl?: string
-  authorImage?: StaticImageData
+  authorImage?: string
   bgClass: string
 }
 
 export interface ImageSlide {
   type: 'image'
-  src: StaticImageData
+  src: string
   alt: string
+  width?: number
+  height?: number
 }
 
 export type CarouselSlide = TestimonialSlide | ImageSlide
@@ -43,10 +44,12 @@ export function HeroCarousel({ slides, interval = 6000 }: HeroCarouselProps) {
     <div className="relative">
       <div className="aspect-square rotate-3 overflow-hidden rounded-2xl bg-zinc-100 shadow-xl shadow-zinc-900/10 dark:bg-zinc-800 dark:shadow-zinc-900/30">
         {current.type === 'image' ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={current.src}
             alt={current.alt}
-            sizes="(min-width: 1024px) 32rem, 20rem"
+            width={current.width}
+            height={current.height}
             className="h-full w-full object-cover"
           />
         ) : (
@@ -64,11 +67,11 @@ export function HeroCarousel({ slides, interval = 6000 }: HeroCarouselProps) {
               </p>
               <footer className="mt-4 flex items-center gap-3 sm:mt-6">
                 {current.authorImage && (
-                  <Image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
                     src={current.authorImage}
                     alt={current.author}
                     className="h-10 w-10 rounded-full border-2 border-white/50 object-cover shadow-lg sm:h-12 sm:w-12"
-                    unoptimized
                   />
                 )}
                 <div>

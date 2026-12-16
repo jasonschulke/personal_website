@@ -4,6 +4,8 @@ summary: A touchscreen Sonos controller for my turntable, built on a Pimoroni Pr
 description: A touchscreen Sonos controller for my turntable, built on a Pimoroni Presto and drawn entirely in dots.
 title: Presto Panel - A Dot-Matrix Sonos Controller
 date: 2026-09-01
+published: 2026-11-16
+updated: 2026-12-16
 tag: Hardware
 badge: ''
 page: markdown

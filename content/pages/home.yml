@@ -1,0 +1,31 @@
+heading: I'm Jason Schulke. I live in Austin, TX, where I design systems that scale.
+intro: |-
+  My [career](/experience) has been built around designing and scaling the operational systems behind great customer experiences.
+
+  As a consultant, I design the systems that connect scalable customer experiences, education, and back-end operations, and I build the apps, databases, and internal tools that make them real.
+heroImage: /images/site/austin.jpg
+heroImageAlt: Austin, TX skyline
+testimonials:
+  - quote: Despite our evolving product and often hectic schedules, Jason was flexible, proactive, and collaborative every step of the way. He delivered everything on time, within budget, and with a level of professionalism that made the entire process smooth and productive.
+    author: Craig Stoss
+    title: VP of Solutions @ Kodif
+    url: https://www.linkedin.com/in/craigstoss/
+    photo: /images/site/craig-stoss.jpg
+    color: indigo
+  - quote: Jason is a true owner and creative. Everything he delivers is polished and thorough. He works quickly and is resourceful, two valuable characteristics at a startup.
+    author: Josh Grose
+    title: Head of Growth @ Common Room
+    url: https://www.linkedin.com/in/joshgrose/
+    photo: /images/site/josh-grose.jpg
+    color: rose
+sections:
+  - heading: Culture and collaboration come first.
+    body: Great products rise and fall on the people who build and support them. I care deeply about *how* we work together. It's just as important as *what* we work on. I bring that belief to every engagement.
+  - heading: Let's build something together.
+    body: 'Through [Prep Work](https://prepwork.co), I help companies design scalable support operations and customer education programs, then build the software behind them: full-stack development, database architecture, and application design.'
+recentWorkTitle: Recent Work
+recentWorkButton: View All Experience
+certificationsTitle: Certifications
+certificationsButton: View All Certifications
+updated: '2026-07-14'
+menuLabel: Home

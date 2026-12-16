@@ -23,6 +23,9 @@ export type Project = {
   description: string
   summary: string
   date: string // YYYY-MM-DD; only the month is shown
+  published?: string // YYYY-MM-DD the entry first went on the site; not shown
+  updated?: string // YYYY-MM-DD of the last edit; used in the sitemap, not shown
+  hidden: boolean // kept off the site while true
   month: string // "November 2026"
   tag?: ProjectTag
   badge?: Badge
@@ -44,6 +47,12 @@ function toDateString(value: unknown, file: string): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10)
   if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10)
   throw new Error(`${file}: "date" should look like 2026-11-01, got ${JSON.stringify(value)}`)
+}
+
+function optionalDate(value: unknown): string | undefined {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10)
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10)
+  return undefined
 }
 
 function optional(value: unknown): string | undefined {
@@ -70,6 +79,9 @@ function readProject(file: string): Project {
     description,
     summary: optional(data.summary) ?? description,
     date,
+    published: optionalDate(data.published),
+    updated: optionalDate(data.updated),
+    hidden: data.hidden === true,
     month: `${MONTHS[month - 1]} ${year}`,
     tag,
     badge,
@@ -88,6 +100,7 @@ function readProject(file: string): Project {
 let cached: Project[] | null = null
 
 // Newest first. Entries with the same date keep alphabetical order.
+// Entries marked hidden are left out everywhere: the list, their pages and the sitemap.
 export function getAllProjects(): Project[] {
   if (!cached) {
     cached = fs
@@ -95,6 +108,7 @@ export function getAllProjects(): Project[] {
       .filter((file) => file.endsWith('.md'))
       .sort()
       .map(readProject)
+      .filter((project) => !project.hidden)
       .sort((a, b) => b.date.localeCompare(a.date))
   }
   return cached

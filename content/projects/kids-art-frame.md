@@ -4,6 +4,8 @@ title: "Kids' Art Frame - A Color E-Paper Frame for Kids' Art"
 summary: "A color e-paper frame for my kids' art. A phone photo is straightened, filed, captioned, and on the wall within minutes."
 description: "A 13.3-inch color e-paper frame that shows my kids' art. A photo from my phone is straightened, filed, captioned, and on the wall within minutes."
 date: 2026-11-02
+published: 2026-11-16
+updated: 2026-11-16
 tag: Hardware
 cover: /images/projects/kids-art-frame/kids_art_frame_cover.webp
 page: markdown

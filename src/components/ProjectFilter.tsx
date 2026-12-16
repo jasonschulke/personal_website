@@ -8,15 +8,20 @@ export interface FilterItem {
   node: ReactNode
 }
 
-const ALL = 'All'
-const WRITING = 'Writing'
+// Internal values for the two fixed filters; their labels come from the page.
+const ALL = '\u0000all'
+const WRITING = '\u0000writing'
 
 export function ProjectFilter({
   tags,
   upcoming,
   released,
   writing,
+  allLabel = 'All',
+  writingLabel = 'Writing',
 }: {
+  allLabel?: string
+  writingLabel?: string
   tags: string[]
   upcoming: FilterItem[]
   released: FilterItem[]
@@ -43,7 +48,7 @@ export function ProjectFilter({
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700'
             }`}
           >
-            {option}
+            {option === ALL ? allLabel : option === WRITING ? writingLabel : option}
           </button>
         ))}
       </div>

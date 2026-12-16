@@ -1,0 +1,15 @@
+company: Common Room
+title: Senior Manager, Customer Education
+url: https://commonroom.io
+location: Seattle, WA
+start: 2023
+end: '2024'
+logo: /images/site/common-room.png
+showOnHome: true
+highlights:
+  - Hired to build Common Room's customer education function from the ground up during a period of rapid product evolution.
+  - Created a scalable education and enablement strategy aligned with a company-wide shift toward self-service, cutting onboarding time by 50% and technical integration time by 60%.
+  - Worked directly with customers and support teams to investigate complex integration and feature-related issues, translating those findings into documentation, tooling, and internal process changes.
+  - Partnered closely with Product, Engineering, Sales, and Success to support feature launches, identify emerging support risks, and improve customer understanding during periods of rapid change.
+published: '2026-01-27'
+updated: '2026-03-19'

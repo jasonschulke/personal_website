@@ -4,6 +4,8 @@ summary: A fun skeuomorphic web tool that turns birthdays and anniversaries into
 description: A fun skeuomorphic web tool that turns birthdays and anniversaries into yearly Google Calendar events, each with the age or year count right in the title.
 title: iterator... - Birthday Calendar Events
 date: 2026-07-01
+published: 2026-09-16
+updated: 2026-12-16
 tag: Tools
 badge: ''
 page: markdown

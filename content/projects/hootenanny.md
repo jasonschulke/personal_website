@@ -4,6 +4,8 @@ title: "Hootenanny - Playful Event Invitations"
 summary: "A small web app for sending event invitations. Make the invite, send the link, and see who is coming. Guests never have to make an account."
 description: "An event invitation web app inspired by Apple Invites. Make an invite, share the link, and track RSVPs without asking guests to create an account."
 date: 2026-05-01
+published: 2026-04-09
+updated: 2026-09-16
 tag: Apps
 cover: /images/projects/hootenanny/hootenanny_hero.webp
 page: markdown

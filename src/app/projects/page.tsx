@@ -3,15 +3,19 @@ import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { ProjectFilter } from '@/components/ProjectFilter'
 import { ProjectImage } from '@/components/ProjectMarkdown'
+import { RichText } from '@/components/RichText'
 import { WritingList, type WritingItem } from '@/components/WritingList'
+import { getProjectsPage } from '@/lib/content'
 import { pageMetadata } from '@/lib/metadata'
 import { getAllProjects, projectHref, PROJECT_TAGS, type Project } from '@/lib/projects'
 import articles from '@/data/articles.json'
 
+// The page copy is in content/pages/projects.yml. Edit it at /admin.
+const page = getProjectsPage()
+
 export const metadata: Metadata = pageMetadata({
-  title: 'Projects',
-  description:
-    "Things I've built and written, from side projects and pilots to essays on product education and operations.",
+  title: page.title,
+  description: page.description,
 })
 
 // Projects come from content/projects, newest first. Edit them at /admin.
@@ -172,15 +176,14 @@ export default function Projects() {
     <Container className="mt-9 sm:mt-16">
       <header className="max-w-2xl">
         <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-          Projects
+          {page.title}
         </h1>
-        <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-          A mix of things I&apos;ve built and I&apos;ve written, including apps,
-          automations, tools, and articles on building systems that scale.
-        </p>
+        <RichText markdown={page.intro} className="mt-6 text-base text-zinc-600 dark:text-zinc-400" />
       </header>
 
       <ProjectFilter
+        allLabel={page.allFilterLabel}
+        writingLabel={page.writingFilterLabel}
         tags={[...tagsInUse]}
         upcoming={upcomingProjects.map((project) => ({
           key: project.slug,
@@ -195,12 +198,12 @@ export default function Projects() {
         writing={
           <>
             <h2 className="text-2xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
-              Product Education
+              {page.writingTitle}
             </h2>
-            <p className="mt-4 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
-              Essays on product education, support operations, and building systems
-              that scale, published on my Substack newsletter, Product Education.
-            </p>
+            <RichText
+              markdown={page.writingIntro}
+              className="mt-4 max-w-2xl text-base text-zinc-600 dark:text-zinc-400"
+            />
             <WritingList articles={articles as WritingItem[]} />
           </>
         }

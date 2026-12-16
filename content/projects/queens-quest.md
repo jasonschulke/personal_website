@@ -4,6 +4,8 @@ title: "Queen's Quest - A Task Planner You Can Walk Around In"
 summary: "A gamified RPG task planner. Real-life tasks become quests in a cozy top-down fantasy kingdom, with sub-tasks as chapters and rewards for finishing."
 description: "A gamified RPG task planner. Real-life tasks become quests in a cozy top-down fantasy kingdom, with sub-tasks as chapters and a payout for finishing."
 date: 2026-11-03
+published: 2026-07-14
+updated: 2026-11-16
 tag: Apps
 cover: /images/projects/qq/qq_teaser.webp
 page: markdown

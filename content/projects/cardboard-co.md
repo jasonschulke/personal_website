@@ -4,6 +4,8 @@ summary: An exercise in building an idea, brand, and testing product-market fit 
 description: A case study in building a brand from scratch and testing product-market fit for a hyperlocal cardboard recycling service in Austin, TX.
 title: Cardboard Co - Building & Testing a Local Service Business
 date: 2026-03-01
+published: 2026-02-11
+updated: 2026-12-16
 tag: ''
 badge: ''
 page: markdown

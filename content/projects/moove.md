@@ -4,6 +4,8 @@ title: "Moove - Personal Workout Tracking PWA"
 summary: "A minimalist, offline-first workout tracker with AI coaching built-in. Designed for people who want to stay consistent without the bloat."
 description: "A minimalist, offline-first workout tracker with AI coaching built-in. Designed for people who want to stay consistent without the bloat."
 date: 2026-02-01
+published: 2026-02-11
+updated: 2026-09-16
 tag: Apps
 cover: /images/projects/moove/moove_hero.webp
 page: markdown

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image, { StaticImageData } from 'next/image'
 import clsx from 'clsx'
 
 function ChevronIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -41,7 +40,7 @@ export interface WorkRole {
   location: string
   period: string
   highlights: string[]
-  logo?: StaticImageData
+  logo?: string
 }
 
 interface WorkHistoryItemProps {
@@ -54,11 +53,11 @@ function RoleHeader({ role }: { role: WorkRole }) {
     <div className="flex items-start gap-4 flex-1">
       {role.logo && (
         <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white dark:bg-zinc-800">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={role.logo}
             alt={role.company}
             className="h-7 w-7 object-contain"
-            unoptimized
           />
         </div>
       )}

@@ -4,6 +4,8 @@ summary: A macOS menu bar app that turns the Dock into a full-width bar, like th
 description: A macOS menu bar app that turns the Dock into a full-width bar by drawing over Apple's Dock, which keeps handling every click, menu, and drag underneath.
 title: Max - A Full-Width Dock for macOS
 date: 2026-10-01
+published: 2026-03-03
+updated: 2026-12-16
 tag: Apps
 badge: ''
 page: markdown

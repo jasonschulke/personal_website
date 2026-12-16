@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
@@ -14,7 +13,7 @@ import {
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import avatarImage from '@/images/jason.png'
+import { type NavItem as NavLinkItem } from '@/lib/content'
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -93,9 +92,10 @@ function MobileNavItem({
   )
 }
 
-function MobileNavigation(
-  props: React.ComponentPropsWithoutRef<typeof Popover>,
-) {
+function MobileNavigation({
+  items,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof Popover> & { items: NavLinkItem[] }) {
   return (
     <Popover {...props}>
       <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
@@ -121,9 +121,11 @@ function MobileNavigation(
         </div>
         <nav className="mt-6">
           <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/">Home</MobileNavItem>
-            <MobileNavItem href="/experience">Experience</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
+            {items.map((item) => (
+              <MobileNavItem key={item.href} href={item.href}>
+                {item.label}
+              </MobileNavItem>
+            ))}
           </ul>
         </nav>
       </PopoverPanel>
@@ -160,13 +162,18 @@ function NavItem({
   )
 }
 
-function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
+function DesktopNavigation({
+  items,
+  ...props
+}: React.ComponentPropsWithoutRef<'nav'> & { items: NavLinkItem[] }) {
   return (
     <nav {...props}>
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/">Home</NavItem>
-        <NavItem href="/experience">Experience</NavItem>
-        <NavItem href="/projects">Projects</NavItem>
+        {items.map((item) => (
+          <NavItem key={item.href} href={item.href}>
+            {item.label}
+          </NavItem>
+        ))}
       </ul>
     </nav>
   )
@@ -210,10 +217,12 @@ function AvatarContainer({
 }
 
 function Avatar({
+  src,
   large = false,
   className,
   ...props
 }: Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> & {
+  src: string
   large?: boolean
 }) {
   return (
@@ -223,21 +232,22 @@ function Avatar({
       className={clsx(className, 'pointer-events-auto')}
       {...props}
     >
-      <Image
-        src={avatarImage}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
         alt=""
-        sizes={large ? '4rem' : '2.25rem'}
+        width={large ? 64 : 36}
+        height={large ? 64 : 36}
         className={clsx(
           'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',
           large ? 'h-16 w-16' : 'h-9 w-9',
         )}
-        priority
       />
     </Link>
   )
 }
 
-export function Header() {
+export function Header({ avatar, nav }: { avatar: string; nav: NavLinkItem[] }) {
   return (
     <header
       className="pointer-events-none relative z-50 flex flex-none flex-col"
@@ -249,12 +259,12 @@ export function Header() {
           <div className="relative flex gap-4">
             <div className="flex flex-1">
               <AvatarContainer>
-                <Avatar />
+                <Avatar src={avatar} />
               </AvatarContainer>
             </div>
             <div className="flex flex-1 justify-end md:justify-center">
-              <MobileNavigation className="pointer-events-auto md:hidden" />
-              <DesktopNavigation className="pointer-events-auto hidden md:block" />
+              <MobileNavigation items={nav} className="pointer-events-auto md:hidden" />
+              <DesktopNavigation items={nav} className="pointer-events-auto hidden md:block" />
             </div>
             <div className="flex justify-end md:flex-1">
               <div className="pointer-events-auto">

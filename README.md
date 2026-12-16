@@ -18,9 +18,26 @@ npm run dev                        # http://localhost:3000
 node scripts/fetch-articles.mjs    # refresh the Writing list from Substack
 ```
 
-## Editing projects
+## Editing
 
-Each project is a Markdown file in `content/projects/`: settings at the top, the page below. Edit them in the browser at [jasonschulke.com/admin](https://jasonschulke.com/admin) ([Sveltia CMS](https://sveltiacms.app)), where every save is a commit to `main`, or edit the files directly.
+Everything on the site's pages lives in `content/`. Edit it in the browser at [jasonschulke.com/admin](https://jasonschulke.com/admin) ([Sveltia CMS](https://sveltiacms.app)), where every save is a commit to `main`, or edit the files directly.
+
+| Content | Files |
+|---|---|
+| Home page text, photo, testimonials and sections | `content/pages/home.yml` |
+| Experience and Projects page text | `content/pages/experience.yml`, `content/pages/projects.yml` |
+| Name, tagline, description, profile photo, email and social links | `content/site.yml` |
+| Jobs (Experience page, and Recent Work on the home page) | `content/jobs/*.yml` |
+| Certifications (Experience page, and the home page card) | `content/certifications/*.yml` |
+| Projects | `content/projects/*.md` |
+
+Images for pages, jobs and certifications go in `public/images/site/`. Every entry has a **Published** date and a **Last updated** date that the editor sets on each save; the sitemap uses the last updated dates, and neither is shown on the pages. A project with **Hide from the site** turned on is left off the site.
+
+Writing comes from the Substack feed (run `node scripts/fetch-articles.mjs` to refresh it), and the menu, the 404 page and the Zapier or Make calculator are code.
+
+### Projects
+
+Each project is a Markdown file in `content/projects/`: settings at the top, the page below.
 
 - `## Heading` starts a section. A list under **Tech Stack** becomes tags; under **What I Learned** it becomes check marks.
 - `![Alt text](/images/projects/x.webp "Caption")` is a captioned screenshot. Add `#medium`, `#phone` or `#natural` to the path to show it smaller or at its own size.

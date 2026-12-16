@@ -9,13 +9,14 @@ backend:
   # how to make one). Remove this line once OAuth sign-in is set up.
   auth_methods: [token]
   commit_messages:
-    create: "Add project: {{slug}}"
-    update: "Update project: {{slug}}"
-    delete: "Remove project: {{slug}}"
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Remove {{collection}}: {{slug}}"
     uploadMedia: "Upload {{path}}"
     deleteMedia: "Delete {{path}}"
 
 # Uploaded images go to public/images/projects and are linked as /images/projects/...
+# Pages, jobs and certifications keep theirs in public/images/site instead.
 media_folder: public/images/projects
 public_folder: /images/projects
 
@@ -48,8 +49,9 @@ collections:
     delete: true
     slug: "{{slug}}"
     identifier_field: name
+    summary: "{{name}}{{hidden | ternary(' (hidden)', '')}} · updated {{updated | date('MMM D, YYYY')}}"
     sortable_fields:
-      fields: [date, name]
+      fields: [date, name, published, updated]
       default:
         field: date
         direction: descending
@@ -58,6 +60,7 @@ collections:
       - { label: Tools, field: tag, pattern: Tools }
       - { label: Hardware, field: tag, pattern: Hardware }
       - { label: Coming soon, field: badge, pattern: soon }
+      - { label: Hidden, field: hidden, pattern: true }
     fields:
       - { name: name, label: Name, widget: string }
       - name: summary
@@ -79,6 +82,26 @@ collections:
         widget: datetime
         type: date
         hint: Only the month and year are shown. Projects are listed newest first.
+      - name: published
+        label: Published
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        required: false
+        hint: When the entry first went on the site. Not shown on the site.
+      - name: updated
+        label: Last updated
+        widget: datetime
+        type: date
+        auto_now: true
+        required: false
+        hint: Set by the editor each time you save. Used in the sitemap for search engines, not shown on the site.
+      - name: hidden
+        label: Hide from the site
+        widget: boolean
+        default: false
+        required: false
+        hint: Keeps the card and its page off the site until you turn this off.
       - name: tag
         label: Filter tag
         widget: select
@@ -124,3 +147,214 @@ collections:
         default: indigo
         options: [indigo, amber, orange]
       - { name: body, label: Page, widget: markdown, required: false }
+
+  - name: jobs
+    label: Jobs
+    label_singular: Job
+    description: >-
+      Each job is a card on the Experience page, newest first by start year.
+      Turn on "Show on home page" to list it in the home page's Recent Work card too.
+    folder: content/jobs
+    extension: yml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{company}}"
+    identifier_field: company
+    summary: "{{company}}: {{title}} ({{start}} to {{end}})"
+    media_folder: /public/images/site
+    public_folder: /images/site
+    sortable_fields:
+      fields: [start, company, published, updated]
+      default:
+        field: start
+        direction: descending
+    view_filters:
+      - { label: On the home page, field: showOnHome, pattern: true }
+    fields:
+      - { name: company, label: Company, widget: string }
+      - { name: title, label: Job title, widget: string }
+      - { name: url, label: Company website, widget: string, required: false }
+      - { name: location, label: Location, widget: string, required: false, hint: Like "Austin, TX". }
+      - { name: start, label: Start year, widget: number, value_type: int }
+      - { name: end, label: End year, widget: string, default: Present, hint: A year, or Present for a current job. }
+      - { name: logo, label: Logo, widget: image, required: false, hint: Shown small in a circle. A square image works best. }
+      - { name: showOnHome, label: Show on home page, widget: boolean, default: false, required: false }
+      - name: highlights
+        label: Highlights
+        widget: list
+        required: false
+        hint: One line per bullet. The first job on the page shows these open.
+        field: { name: highlight, label: Highlight, widget: text }
+      - name: published
+        label: Published
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        required: false
+        hint: When this first went on the site. Not shown on the site.
+      - name: updated
+        label: Last updated
+        widget: datetime
+        type: date
+        auto_now: true
+        required: false
+        hint: Set by the editor each time you save. Not shown on the site.
+
+  - name: certifications
+    label: Certifications
+    label_singular: Certification
+    description: >-
+      Listed on the Experience page, newest year first. Turn on "Show on home page"
+      to list it in the home page's Certifications card too.
+    folder: content/certifications
+    extension: yml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{issuer}}-{{name}}"
+    identifier_field: name
+    summary: "{{name}} · {{issuer}} · {{year}}"
+    media_folder: /public/images/site
+    public_folder: /images/site
+    sortable_fields:
+      fields: [year, name, issuer, published, updated]
+      default:
+        field: year
+        direction: descending
+    view_filters:
+      - { label: On the home page, field: showOnHome, pattern: true }
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: issuer, label: Issuer, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: url, label: Link to the certificate, widget: string, required: false }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - { name: showOnHome, label: Show on home page, widget: boolean, default: false, required: false }
+      - name: position
+        label: Order within the year
+        widget: number
+        value_type: int
+        default: 1
+        hint: Certifications from the same year are listed lowest number first.
+      - name: published
+        label: Published
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        required: false
+        hint: When this first went on the site. Not shown on the site.
+      - name: updated
+        label: Last updated
+        widget: datetime
+        type: date
+        auto_now: true
+        required: false
+        hint: Set by the editor each time you save. Not shown on the site.
+
+  - name: pages
+    label: Pages and site settings
+    label_singular: Page
+    description: The text and images on the home, Experience and Projects pages, and settings used across the site.
+    media_folder: /public/images/site
+    public_folder: /images/site
+    files:
+      - name: home
+        label: Home page
+        file: content/pages/home.yml
+        fields:
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /.' }
+          - { name: heading, label: Heading, widget: text }
+          - name: intro
+            label: Intro
+            widget: markdown
+            minimal: true
+            hint: A blank line starts a new paragraph.
+          - { name: heroImage, label: Photo, widget: image, required: false, hint: First slide of the carousel on wide screens. Square photos work best. }
+          - { name: heroImageAlt, label: Photo description, widget: string, required: false, hint: For screen readers. }
+          - name: testimonials
+            label: Testimonials
+            widget: list
+            summary: "{{fields.author}}"
+            hint: Each one is a slide in the carousel.
+            fields:
+              - { name: quote, label: Quote, widget: text }
+              - { name: author, label: Name, widget: string }
+              - { name: title, label: Their title, widget: string, required: false, hint: Like "VP of Solutions @ Kodif". }
+              - { name: url, label: Link, widget: string, required: false, hint: Their LinkedIn or website. }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: color, label: Background color, widget: select, default: indigo, options: [indigo, rose] }
+          - name: sections
+            label: Sections
+            widget: list
+            summary: "{{fields.heading}}"
+            hint: The large headings and text below the top of the page.
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: markdown, minimal: true }
+          - { name: recentWorkTitle, label: Recent Work card title, widget: string }
+          - { name: recentWorkButton, label: Recent Work button, widget: string }
+          - { name: certificationsTitle, label: Certifications card title, widget: string }
+          - { name: certificationsButton, label: Certifications button, widget: string }
+          - name: updated
+            label: Last updated
+            widget: datetime
+            type: date
+            auto_now: true
+            required: false
+            hint: Set by the editor each time you save. Used in the sitemap, not shown on the site.
+      - name: experience
+        label: Experience page
+        file: content/pages/experience.yml
+        fields:
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /experience.' }
+          - { name: title, label: Title, widget: string, hint: The large heading on the page and the browser tab title. }
+          - { name: intro, label: Intro, widget: text }
+          - { name: description, label: Description, widget: text, required: false, hint: Shown in search results and link previews. Leave empty to use the intro. }
+          - { name: certificationsTitle, label: Certifications card title, widget: string }
+          - name: updated
+            label: Last updated
+            widget: datetime
+            type: date
+            auto_now: true
+            required: false
+            hint: Set by the editor each time you save. Used in the sitemap, not shown on the site.
+      - name: projects
+        label: Projects page
+        file: content/pages/projects.yml
+        fields:
+          - { name: menuLabel, label: Menu label, widget: string, hint: 'The name in the menu at the top and bottom of every page. The page address stays /projects.' }
+          - { name: title, label: Title, widget: string, hint: 'The large heading on the page and the browser tab title, like "Personal Projects".' }
+          - { name: intro, label: Intro, widget: text }
+          - { name: description, label: Description, widget: text, required: false, hint: Shown in search results and link previews. Leave empty to use the intro. }
+          - { name: writingTitle, label: Writing heading, widget: string, hint: Above the list of Substack articles. }
+          - { name: writingIntro, label: Writing intro, widget: text }
+          - { name: allFilterLabel, label: '"All" filter button', widget: string, default: All }
+          - { name: writingFilterLabel, label: '"Writing" filter button', widget: string, default: Writing }
+          - name: updated
+            label: Last updated
+            widget: datetime
+            type: date
+            auto_now: true
+            required: false
+            hint: Set by the editor each time you save. Used in the sitemap, not shown on the site.
+      - name: site
+        label: Site settings
+        file: content/site.yml
+        fields:
+          - { name: name, label: Your name, widget: string, hint: Used in page titles, the footer and search results. }
+          - { name: tagline, label: Tagline, widget: string, hint: 'The home page tab reads "Name - Tagline".' }
+          - { name: description, label: Site description, widget: text, hint: Shown in search results and link previews for the home page. }
+          - { name: searchSummary, label: Short summary for search engines, widget: text, required: false }
+          - { name: avatar, label: Profile photo, widget: image, hint: The round photo at the top left of every page. }
+          - { name: email, label: Email, widget: string }
+          - { name: github, label: GitHub link, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn link, widget: string, required: false }
+          - { name: substack, label: Substack link, widget: string, required: false }
+          - name: updated
+            label: Last updated
+            widget: datetime
+            type: date
+            auto_now: true
+            required: false
+            hint: Set by the editor each time you save. Used in the sitemap, not shown on the site.
