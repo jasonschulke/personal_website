@@ -20,13 +20,12 @@ const workHistory: WorkRole[] = getJobs().map((job) => ({
   logo: job.logo,
 }))
 
-export const metadata: Metadata = pageMetadata({
-  title: page.title,
-  description: page.description,
-})
+export function experienceMetadata(): Metadata {
+  return pageMetadata({ title: page.title, description: page.description })
+}
 
 
-export default function Experience() {
+export function ExperienceView() {
   return (
     <SimpleLayout
       title={page.title}

@@ -34,3 +34,33 @@ export function LinkedInIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
     </svg>
   )
 }
+
+export function SubstackIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.56-5.573 9.52 5.573V10.812H1.46zm0-7.971h21.08V0H1.46v2.841z" />
+    </svg>
+  )
+}
+
+export function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path
+        fillRule="evenodd"
+        d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"
+      />
+    </svg>
+  )
+}
+
+export function GlobeIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path
+        fillRule="evenodd"
+        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.7 2.2A8 8 0 0 0 4.06 11h3.47c.12-2.53.73-4.88 1.77-6.8Zm3.4 0c1.04 1.92 1.65 4.27 1.77 6.8h3.47a8 8 0 0 0-5.24-6.8ZM13.47 11c-.13-2.4-.8-4.5-1.47-5.86-.67 1.36-1.34 3.46-1.47 5.86h2.94Zm-2.94 2h2.94c-.13 2.4-.8 4.5-1.47 5.86-.67-1.36-1.34-3.46-1.47-5.86Zm-2.99 0H4.06a8 8 0 0 0 6.24 6.8c-1.04-1.92-1.65-4.27-1.77-6.8Zm8.93 0c-.12 2.53-.73 4.88-1.77 6.8A8 8 0 0 0 19.94 13h-3.47Z"
+      />
+    </svg>
+  )
+}

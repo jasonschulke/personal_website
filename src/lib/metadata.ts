@@ -1,11 +1,13 @@
 import { type Metadata } from 'next'
 
+import { getSite } from '@/lib/content'
+
 // Next.js replaces the whole openGraph and twitter objects from the root layout
 // when a page sets its own, so every page builds them here. Without this, link
 // previews for every page showed the home page's title and description.
 
-const SITE_NAME = 'Jason Schulke'
-const DEFAULT_IMAGE = { url: '/og-image.png', width: 1200, height: 630, alt: 'Jason Schulke' }
+const SITE_NAME = getSite().name
+const DEFAULT_IMAGE = { url: '/og-image.png', width: 1200, height: 630, alt: SITE_NAME }
 
 export function pageMetadata({
   title,

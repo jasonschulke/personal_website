@@ -4,10 +4,11 @@ import Script from 'next/script'
 import { Button } from '@/components/Button'
 import { CertificateIcon, CertificationList } from '@/components/Certifications'
 import { Container } from '@/components/Container'
-import { GitHubIcon, LinkedInIcon } from '@/components/SocialIcons'
+import { SiteLinks } from '@/components/SiteLinks'
 import { HeroCarousel, type CarouselSlide } from '@/components/HeroCarousel'
 import { RichText } from '@/components/RichText'
-import { getCertifications, getHomePage, getJobs, getSite, type Job } from '@/lib/content'
+import { slideClasses } from '@/lib/colors'
+import { getCertifications, getHomePage, getJobs, getPaths, getSite, type Job } from '@/lib/content'
 import { imageSize } from '@/lib/imageSize'
 
 // The home page copy and testimonials are in content/pages/home.yml; the
@@ -15,6 +16,7 @@ import { imageSize } from '@/lib/imageSize'
 // "Show on home page". Edit them all at /admin.
 const site = getSite()
 const page = getHomePage()
+const paths = getPaths()
 const jobs = getJobs()
 const homeJobs = jobs.filter((job) => job.showOnHome)
 const homeCertifications = getCertifications().filter((certification) => certification.showOnHome)
@@ -33,7 +35,7 @@ const jsonLd = {
       ...(currentJob.url && { url: currentJob.url }),
     },
   }),
-  sameAs: [site.github, site.linkedin, site.substack].filter(Boolean),
+  sameAs: site.links.filter((link) => link.icon !== 'email').map((link) => link.url),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Austin',
@@ -43,11 +45,6 @@ const jsonLd = {
   description: site.searchSummary,
 }
 
-const gradients = {
-  indigo: 'bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50',
-  rose: 'bg-gradient-to-br from-rose-50 to-orange-50 dark:from-rose-950/50 dark:to-orange-950/50',
-}
-
 const testimonialSlides: CarouselSlide[] = page.testimonials.map((testimonial) => ({
   type: 'testimonial',
   quote: testimonial.quote,
@@ -55,7 +52,7 @@ const testimonialSlides: CarouselSlide[] = page.testimonials.map((testimonial) =
   authorTitle: testimonial.title,
   authorUrl: testimonial.url,
   authorImage: testimonial.photo,
-  bgClass: gradients[testimonial.color],
+  bgClass: slideClasses[testimonial.color],
 }))
 
 const heroSize = page.heroImage ? imageSize(page.heroImage) : null
@@ -71,25 +68,6 @@ const desktopSlides: CarouselSlide[] = page.heroImage
       ...testimonialSlides,
     ]
   : testimonialSlides
-
-function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
-      <path
-        fillRule="evenodd"
-        d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"
-      />
-    </svg>
-  )
-}
-
-function SubstackIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
-      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.56-5.573 9.52 5.573V10.812H1.46zm0-7.971h21.08V0H1.46v2.841z" />
-    </svg>
-  )
-}
 
 function BriefcaseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -214,7 +192,7 @@ function Resume() {
         ))}
       </ol>
       <Button
-        href="/experience"
+        href={paths.experience}
         variant="primary"
         className="group mt-6 w-full bg-indigo-500 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
       >
@@ -237,7 +215,7 @@ function Certifications() {
       <div className="mt-4 border-t border-zinc-200 dark:border-zinc-700" />
       <CertificationList certifications={homeCertifications} />
       <Button
-        href="/experience"
+        href={paths.experience}
         variant="primary"
         className="group mt-6 w-full bg-indigo-500 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
       >
@@ -267,42 +245,7 @@ export default function Home() {
             <div className="mt-6 space-y-7 text-lg text-zinc-600 dark:text-zinc-400">
               <RichText markdown={page.intro} />
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              {site.github && (
-                <Link
-                  href={site.github}
-                  className="group flex items-center gap-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                >
-                  <GitHubIcon className="h-5 w-5 flex-none fill-zinc-800 dark:fill-zinc-300" />
-                  GitHub
-                </Link>
-              )}
-              {site.linkedin && (
-                <Link
-                  href={site.linkedin}
-                  className="group flex items-center gap-2 text-sm font-medium text-zinc-600 transition hover:text-[#0A66C2] dark:text-zinc-400 dark:hover:text-[#0A66C2]"
-                >
-                  <LinkedInIcon className="h-5 w-5 flex-none fill-[#0A66C2]" />
-                  LinkedIn
-                </Link>
-              )}
-              {site.substack && (
-                <Link
-                  href={site.substack}
-                  className="group flex items-center gap-2 text-sm font-medium text-zinc-600 transition hover:text-[#FF6719] dark:text-zinc-400 dark:hover:text-[#FF6719]"
-                >
-                  <SubstackIcon className="h-5 w-5 flex-none fill-[#FF6719]" />
-                  Substack
-                </Link>
-              )}
-              <Link
-                href={`mailto:${site.email}`}
-                className="group flex items-center gap-2 text-sm font-medium text-zinc-600 transition hover:text-indigo-500 dark:text-zinc-400 dark:hover:text-indigo-400"
-              >
-                <MailIcon className="h-5 w-5 flex-none fill-indigo-500" />
-                Email
-              </Link>
-            </div>
+            <SiteLinks links={site.links} />
           </div>
           {/* Right column - carousel */}
           <div className="lg:pl-12">

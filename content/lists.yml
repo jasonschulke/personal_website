@@ -1,0 +1,16 @@
+tags:
+  - name: Apps
+  - name: Tools
+  - name: Hardware
+badges:
+  - id: soon
+    label: Soon
+    pageLabel: Coming Soon
+    color: indigo
+    upcoming: true
+  - id: pilot
+    label: Pilot
+    pageLabel: Pilot
+    color: amber
+    upcoming: false
+updated: 2026-12-16

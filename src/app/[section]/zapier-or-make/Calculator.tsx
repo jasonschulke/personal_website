@@ -312,7 +312,7 @@ function Calculator() {
   )
 }
 
-export default function ZapOrMake() {
+export function CalculatorPage() {
   return (
     <Container className="mt-9 sm:mt-16">
       <header className="max-w-2xl">

@@ -5,38 +5,40 @@ import { ProjectFilter } from '@/components/ProjectFilter'
 import { ProjectImage } from '@/components/ProjectMarkdown'
 import { RichText } from '@/components/RichText'
 import { WritingList, type WritingItem } from '@/components/WritingList'
-import { getProjectsPage } from '@/lib/content'
+import { badgeClasses } from '@/lib/colors'
+import { getArticles, getLists, getProjectsPage } from '@/lib/content'
 import { pageMetadata } from '@/lib/metadata'
-import { getAllProjects, projectHref, PROJECT_TAGS, type Project } from '@/lib/projects'
-import articles from '@/data/articles.json'
+import { getAllProjects, projectHref, type Project } from '@/lib/projects'
 
 // The page copy is in content/pages/projects.yml. Edit it at /admin.
 const page = getProjectsPage()
 
-export const metadata: Metadata = pageMetadata({
-  title: page.title,
-  description: page.description,
-})
+export function projectsMetadata(): Metadata {
+  return pageMetadata({ title: page.title, description: page.description })
+}
 
 // Projects come from content/projects, newest first. Edit them at /admin.
 const projects = getAllProjects()
 
 // Unreleased projects get their own row of compact cards above the main grid.
-const upcomingProjects = projects.filter((project) => project.badge === 'soon')
-const releasedProjects = projects.filter((project) => project.badge !== 'soon')
-// Filter pills on the page appear in this order, and only for tags in use.
-const tagsInUse = PROJECT_TAGS.filter((tag) => projects.some((project) => project.tag === tag))
+// Which badges put a card there is set in the badge list at /admin.
+const upcomingProjects = projects.filter((project) => project.badge?.upcoming)
+const releasedProjects = projects.filter((project) => !project.badge?.upcoming)
+// Filter pills on the page follow the order of the tag list, and only for tags in use.
+const tagsInUse = getLists().tags.filter((tag) => projects.some((project) => project.tag === tag))
+// Substack articles, each in content/articles.
+const articles: WritingItem[] = getArticles().map((article) => ({
+  title: article.title,
+  link: article.link,
+  description: article.description,
+  date: article.date,
+  image: article.image,
+}))
 
 function ProjectBadge({ badge }: { badge: NonNullable<Project['badge']> }) {
   return (
-    <span
-      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-        badge === 'pilot'
-          ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
-          : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
-      }`}
-    >
-      {badge === 'pilot' ? 'Pilot' : 'Soon'}
+    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${badgeClasses[badge.color]}`}>
+      {badge.label}
     </span>
   )
 }
@@ -171,7 +173,7 @@ function UpcomingCard({ project }: { project: Project }) {
   )
 }
 
-export default function Projects() {
+export function ProjectsView() {
   return (
     <Container className="mt-9 sm:mt-16">
       <header className="max-w-2xl">
@@ -204,7 +206,7 @@ export default function Projects() {
               markdown={page.writingIntro}
               className="mt-4 max-w-2xl text-base text-zinc-600 dark:text-zinc-400"
             />
-            <WritingList articles={articles as WritingItem[]} />
+            <WritingList articles={articles} moreLabel={page.writingMoreLabel} />
           </>
         }
       />

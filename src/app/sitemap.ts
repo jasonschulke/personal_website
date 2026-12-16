@@ -3,11 +3,13 @@ import {
   getCertifications,
   getExperiencePage,
   getHomePage,
+  getArticles,
   getJobs,
+  getPaths,
   getProjectsPage,
   getSite,
 } from '@/lib/content'
-import { getAllProjects } from '@/lib/projects'
+import { getAllProjects, projectHref } from '@/lib/projects'
 
 export const dynamic = 'force-static'
 
@@ -26,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const jobs = getJobs()
   const certifications = getCertifications()
   const projects = getAllProjects().filter((project) => project.page !== 'none')
+  const paths = getPaths()
 
   return [
     {
@@ -40,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/experience`,
+      url: `${baseUrl}${paths.experience}`,
       lastModified: latest(
         siteUpdated,
         getExperiencePage().updated,
@@ -51,15 +54,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
-      lastModified: latest(siteUpdated, getProjectsPage().updated, ...projects.map((p) => p.updated)),
+      url: `${baseUrl}${paths.projects}`,
+      lastModified: latest(
+        siteUpdated,
+        getProjectsPage().updated,
+        ...projects.map((p) => p.updated),
+        ...getArticles().map((a) => a.updated),
+      ),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     ...projects
       .sort((a, b) => a.slug.localeCompare(b.slug))
       .map((project) => ({
-        url: `${baseUrl}/projects/${project.slug}`,
+        url: `${baseUrl}${projectHref(project)}`,
         lastModified: latest(project.updated),
         changeFrequency: 'monthly' as const,
         priority: 0.7,
