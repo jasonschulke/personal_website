@@ -3,6 +3,8 @@ import {
   getCertifications,
   getExperiencePage,
   getHomePage,
+  articleHref,
+  getArticlePages,
   getArticles,
   getJobs,
   getPaths,
@@ -21,13 +23,29 @@ function latest(...dates: Array<string | undefined>): Date {
   return known.length > 0 ? new Date(known[known.length - 1]) : new Date()
 }
 
-// Every project entry with a page, Markdown or code, is in the sitemap, dated
-// by its "Last updated" field.
+function sameAddress(a: string, b: string): boolean {
+  try {
+    return new URL(a, baseUrl).href === new URL(b, baseUrl).href
+  } catch {
+    return false
+  }
+}
+
+// Every project entry with a page, Markdown or code, and every article with its
+// own page is in the sitemap, dated by its "Last updated" field. Entries marked
+// "Hide from search" are left out, and so is an article whose canonical
+// address is somewhere else.
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUpdated = getSite().updated
   const jobs = getJobs()
   const certifications = getCertifications()
   const projects = getAllProjects().filter((project) => project.page !== 'none')
+  const listedProjects = projects.filter((project) => !project.hideFromSearch)
+  const articlePages = getArticlePages().filter(
+    (article) =>
+      !article.hideFromSearch &&
+      (!article.canonicalUrl || sameAddress(article.canonicalUrl, articleHref(article.slug))),
+  )
   const paths = getPaths()
 
   return [
@@ -64,13 +82,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...projects
+    ...listedProjects
       .sort((a, b) => a.slug.localeCompare(b.slug))
       .map((project) => ({
         url: `${baseUrl}${projectHref(project)}`,
         lastModified: latest(project.updated),
         changeFrequency: 'monthly' as const,
         priority: 0.7,
+      })),
+    ...articlePages
+      .sort((a, b) => a.slug.localeCompare(b.slug))
+      .map((article) => ({
+        url: `${baseUrl}${articleHref(article.slug)}`,
+        lastModified: latest(article.date, article.updated),
+        changeFrequency: 'yearly' as const,
+        priority: 0.6,
       })),
   ]
 }

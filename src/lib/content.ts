@@ -64,6 +64,8 @@ export type Site = {
   searchSummary: string
   avatar: string
   links: SiteLink[]
+  knowsAbout: string[] // topics for search engines, from "knows_about"
+  sameAs: string[] // other profiles for search engines, from "same_as"
   updated?: string
 }
 
@@ -97,6 +99,8 @@ export function getSite(): Site {
     searchSummary: optional(data, 'searchSummary') ?? text(data, 'description', file),
     avatar: text(data, 'avatar', file),
     links: list(data, 'links').map((item, i) => siteLink(item, `${file} link ${i + 1}`)),
+    knowsAbout: strings(data, 'knows_about'),
+    sameAs: strings(data, 'same_as'),
     updated: dateString(data.updated),
   }
 }
@@ -384,16 +388,27 @@ export function getLists(): Lists {
   return listsCache
 }
 
-// Articles in the Writing list on the Projects page, newest first.
+// Articles in the Writing list on the Projects page, newest first. An article
+// with a body has its own page at /articles/<file name>; one without links out.
 export type Article = {
   slug: string
   title: string
-  link: string
+  link?: string // where the article was published, if anywhere
+  href: string // where the Writing list sends visitors
   description: string
   date: string // YYYY-MM-DD
   image?: string
+  body: string // Markdown; empty for articles that only link out
+  seoTitle?: string
+  seoDescription?: string
+  canonicalUrl?: string
+  hideFromSearch: boolean
   published?: string
   updated?: string
+}
+
+export function articleHref(slug: string): string {
+  return `/articles/${slug}`
 }
 
 export function getArticles(): Article[] {
@@ -403,16 +418,30 @@ export function getArticles(): Article[] {
       const file = `articles/${slug}.yml`
       const date = dateString(data.date)
       if (!date) throw new Error(`content/${file}: "date" should look like 2026-07-14`)
+      const body = optional(data, 'body') ?? ''
+      // Without a body there is no page here, so the link is required.
+      const link = body ? optional(data, 'link') : text(data, 'link', file)
       return {
         slug,
         title: text(data, 'title', file),
-        link: text(data, 'link', file),
+        link,
+        href: body ? articleHref(slug) : link!,
         description: optional(data, 'description') ?? '',
         date,
         image: optional(data, 'image'),
+        body,
+        seoTitle: optional(data, 'seo_title'),
+        seoDescription: optional(data, 'seo_description'),
+        canonicalUrl: optional(data, 'canonical_url'),
+        hideFromSearch: data.hide_from_search === true,
         published: dateString(data.published),
         updated: dateString(data.updated),
       }
     })
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
+}
+
+// Articles that have their own page on this site.
+export function getArticlePages(): Article[] {
+  return getArticles().filter((article) => article.body !== '')
 }

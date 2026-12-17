@@ -67,15 +67,17 @@ collections:
         widget: text
         hint: One or two sentences for the card on the Projects page.
       - name: description
-        label: Description
+        label: Search description
         widget: text
         required: false
-        hint: Shown in search results and link previews. Leave empty to use the card text.
+        maxlength: 160
+        hint: The text under the title in search results and link previews. Keep it to 160 characters or fewer. Leave empty to use the card text.
       - name: title
-        label: Browser tab title
+        label: Search title
         widget: string
         required: false
-        hint: For search results, like "Moove - Personal Workout Tracking PWA". Leave empty to use the name.
+        maxlength: 60
+        hint: The title in search results and the browser tab, like "Moove - Personal Workout Tracking PWA". Keep it to 60 characters or fewer. Leave empty to use the name.
       - name: date
         label: Date
         widget: datetime
@@ -101,6 +103,12 @@ collections:
         default: false
         required: false
         hint: Keeps the card and its page off the site until you turn this off.
+      - name: hide_from_search
+        label: Hide from search
+        widget: boolean
+        default: false
+        required: false
+        hint: The page stays on the site, but search engines are asked not to list it and it leaves the sitemap. For pages that are code, it only leaves the sitemap.
       - name: tag
         label: Filter tag
         widget: relation
@@ -275,8 +283,11 @@ collections:
     label: Writing
     label_singular: Article
     description: >-
-      The Substack articles in the Writing list on the projects page, newest first.
+      The articles in the Writing list on the projects page, newest first.
       New Substack posts are added here by the fetch-articles script, or add one yourself.
+      An article with text in "Article text" gets its own page on this site at
+      /articles/ and its file name, and the list links there. Without text, the
+      list links out to the article's link.
     folder: content/articles
     extension: yml
     format: yaml
@@ -294,11 +305,44 @@ collections:
       - { label: Hidden, field: hidden, pattern: true }
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: link, label: Link to the article, widget: string }
+      - name: link
+        label: Link to the article
+        widget: string
+        required: false
+        hint: Where the article is published, like its Substack address. Required unless the article has text below. With text, the article's page shows it as "Also on".
       - { name: description, label: Subtitle, widget: text, required: false }
       - { name: date, label: Date published on Substack, widget: datetime, type: date }
       - { name: image, label: Image link, widget: string, required: false, hint: The address of the article's cover image. }
       - { name: hidden, label: Hide from the site, widget: boolean, default: false, required: false }
+      - name: body
+        label: Article text
+        widget: markdown
+        required: false
+        hint: Write or paste the article here to give it its own page on this site. Leave empty to only link out. "## Heading" starts a section.
+      - name: seo_title
+        label: Search title
+        widget: string
+        required: false
+        maxlength: 60
+        hint: For articles with their own page. The title in search results and the browser tab. Keep it to 60 characters or fewer. Leave empty to use the title.
+      - name: seo_description
+        label: Search description
+        widget: text
+        required: false
+        maxlength: 160
+        hint: For articles with their own page. The text under the title in search results and link previews. Keep it to 160 characters or fewer. Leave empty to use the subtitle.
+      - name: canonical_url
+        label: Original address
+        widget: string
+        required: false
+        pattern: ['^https?://', 'A full address starting with https://']
+        hint: For articles with their own page. If the article was first published somewhere else and that copy should be the one search engines list, put its full address here. Leave empty to make this site's page the main copy.
+      - name: hide_from_search
+        label: Hide from search
+        widget: boolean
+        default: false
+        required: false
+        hint: For articles with their own page. The page stays on the site, but search engines are asked not to list it and it leaves the sitemap.
       - name: published
         label: Added to the site
         widget: datetime
@@ -454,10 +498,27 @@ collections:
         file: content/site.yml
         fields:
           - { name: name, label: Your name, widget: string, hint: Used in page titles, the footer and search results. }
-          - { name: tagline, label: Tagline, widget: string, hint: 'The home page tab reads "Name - Tagline".' }
-          - { name: description, label: Site description, widget: text, hint: Shown in search results and link previews for the home page. }
+          - name: tagline
+            label: Tagline
+            widget: string
+            hint: 'The home page title in search results and the browser tab reads "Name - Tagline". Keep the whole thing to about 60 characters, so about 45 for the tagline.'
+          - name: description
+            label: Site description
+            widget: text
+            maxlength: 160
+            hint: Shown in search results and link previews for the home page. Keep it to 160 characters or fewer.
           - { name: searchSummary, label: Short summary for search engines, widget: text, required: false }
-          - { name: avatar, label: Profile photo, widget: image, hint: The round photo at the top left of every page. }
+          - { name: avatar, label: Profile photo, widget: image, hint: The round photo at the top left of every page. Search engines also get it as your photo. }
+          - name: knows_about
+            label: Topics you know
+            widget: list
+            required: false
+            hint: Skills and subjects search engines connect to you, one per line, like "Airtable API". Also used as the site's keywords.
+          - name: same_as
+            label: Other profiles for search engines
+            widget: list
+            required: false
+            hint: Full addresses of other pages that are you or your business, like your LinkedIn profile or Prep Work's site. Not shown on the site. The home page links below are included for you.
           - name: links
             label: Links on the home page
             widget: list

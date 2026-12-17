@@ -27,6 +27,7 @@ export type Project = {
   published?: string // YYYY-MM-DD the entry first went on the site; not shown
   updated?: string // YYYY-MM-DD of the last edit; used in the sitemap, not shown
   hidden: boolean // kept off the site while true
+  hideFromSearch: boolean // on the site, but search engines are asked not to list it
   month: string // "November 2026"
   address: string // the last part of the page's URL; the file name unless changed
   oldAddresses: string[] // earlier addresses that redirect to this one
@@ -93,6 +94,7 @@ function readProject(file: string): Project {
     published: optionalDate(data.published),
     updated: optionalDate(data.updated),
     hidden: data.hidden === true,
+    hideFromSearch: data.hide_from_search === true,
     month: `${MONTHS[month - 1]} ${year}`,
     address,
     oldAddresses,
