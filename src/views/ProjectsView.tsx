@@ -26,10 +26,11 @@ const upcomingProjects = projects.filter((project) => project.badge?.upcoming)
 const releasedProjects = projects.filter((project) => !project.badge?.upcoming)
 // Filter pills on the page follow the order of the tag list, and only for tags in use.
 const tagsInUse = getLists().tags.filter((tag) => projects.some((project) => project.tag === tag))
-// Substack articles, each in content/articles.
+// Articles, each in content/articles. One with a body links to its own page
+// on this site; the rest link out to where they were published.
 const articles: WritingItem[] = getArticles().map((article) => ({
   title: article.title,
-  link: article.link,
+  link: article.href,
   description: article.description,
   date: article.date,
   image: article.image,

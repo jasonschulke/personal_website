@@ -1,8 +1,21 @@
 name: Jason Schulke
-tagline: Operations & CX Leader
-description: I design operational and customer-facing systems for complex products, focusing on reducing friction, improving clarity, and enabling better decisions at scale.
-searchSummary: Operations and CX Leader designing operational and customer-facing systems for complex products.
+tagline: Solutions Architect, Support Ops & Education
+description: Austin-based solutions architect building Airtable systems, APIs and support operations. Founder of Prep Work, formerly at Airtable.
+searchSummary: Solutions architect in Austin, TX who builds Airtable systems, APIs and backend tools, with a background in support operations and customer education.
 avatar: /images/site/jason.png
+knows_about:
+  - Airtable
+  - Airtable API
+  - API integration
+  - Backend development
+  - Solutions architecture
+  - Support operations
+  - Customer education
+  - Customer success
+  - Learning management systems
+same_as:
+  - https://www.linkedin.com/in/jasonschulke/
+  - https://prepwork.co
 links:
   - label: GitHub
     url: https://github.com/jasonschulke

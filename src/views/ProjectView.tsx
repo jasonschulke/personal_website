@@ -14,6 +14,7 @@ export function projectMetadata(project: Project): Metadata {
     title: project.title,
     description: project.description,
     image: image ? { url: image, width: 1200, height: 630, alt: project.name } : undefined,
+    noindex: project.hideFromSearch,
   })
 }
 

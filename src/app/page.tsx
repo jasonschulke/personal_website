@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Script from 'next/script'
 
 import { Button } from '@/components/Button'
 import { CertificateIcon, CertificationList } from '@/components/Certifications'
@@ -22,11 +21,23 @@ const homeJobs = jobs.filter((job) => job.showOnHome)
 const homeCertifications = getCertifications().filter((certification) => certification.showOnHome)
 const currentJob = jobs[0]
 
+// Other addresses that are also Jason, for search engines: the "Other profiles"
+// list in site settings, then the home page links (not email). The same
+// address written two ways (www or not, a trailing slash) is listed once.
+function profileKey(url: string) {
+  return url.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')
+}
+const profiles = [
+  ...site.sameAs,
+  ...site.links.filter((link) => link.icon !== 'email').map((link) => link.url),
+].filter((url, i, all) => all.findIndex((other) => profileKey(other) === profileKey(url)) === i)
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   url: 'https://jasonschulke.com',
+  image: /^https?:\/\//.test(site.avatar) ? site.avatar : `https://jasonschulke.com${site.avatar}`,
   ...(currentJob && {
     jobTitle: currentJob.title,
     worksFor: {
@@ -35,7 +46,8 @@ const jsonLd = {
       ...(currentJob.url && { url: currentJob.url }),
     },
   }),
-  sameAs: site.links.filter((link) => link.icon !== 'email').map((link) => link.url),
+  ...(site.knowsAbout.length > 0 && { knowsAbout: site.knowsAbout }),
+  sameAs: profiles,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Austin',
@@ -229,10 +241,10 @@ function Certifications() {
 export default function Home() {
   return (
     <>
-      <Script
-        id="json-ld"
+      {/* A plain script tag, so the details are in the page's HTML for search engines. */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Container className="mt-9 sm:mt-16">
         {/* Hero section - two columns */}

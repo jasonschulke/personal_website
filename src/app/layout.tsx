@@ -19,15 +19,8 @@ export const metadata: Metadata = {
     default: defaultTitle,
   },
   description: site.description,
-  keywords: [
-    'Solutions Architect',
-    'Customer Education',
-    'SaaS Consulting',
-    'Product Education',
-    'Operations',
-    'Austin',
-    'Texas',
-  ],
+  // The "Topics you know" list in site settings, plus where you are.
+  keywords: [...site.knowsAbout, 'Prep Work', 'Austin', 'Texas'],
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
   openGraph: {
