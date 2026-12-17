@@ -7,21 +7,20 @@ export interface WritingItem {
   title: string
   link: string
   description: string
-  pubDate: string
-  creator: string
-  image?: string | null
+  date: string // YYYY-MM-DD
+  image?: string
 }
 
+// Read as a calendar day, so the date is the same in every time zone.
 function formatArticleDate(dateString: string): string {
-  try {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
-  } catch {
-    return dateString
-  }
+  const date = new Date(`${dateString}T12:00:00Z`)
+  if (Number.isNaN(date.getTime())) return dateString
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
 function WritingRow({ article }: { article: WritingItem }) {
@@ -54,10 +53,10 @@ function WritingRow({ article }: { article: WritingItem }) {
           </p>
         </div>
         <time
-          dateTime={article.pubDate}
+          dateTime={article.date}
           className="hidden flex-none text-sm text-zinc-400 sm:block sm:w-36 sm:text-right dark:text-zinc-500"
         >
-          {formatArticleDate(article.pubDate)}
+          {formatArticleDate(article.date)}
         </time>
       </Link>
     </li>
@@ -66,7 +65,7 @@ function WritingRow({ article }: { article: WritingItem }) {
 
 const INITIAL_COUNT = 5
 
-export function WritingList({ articles }: { articles: WritingItem[] }) {
+export function WritingList({ articles, moreLabel = 'Show more' }: { articles: WritingItem[]; moreLabel?: string }) {
   const [expanded, setExpanded] = useState(false)
   const visible = expanded ? articles : articles.slice(0, INITIAL_COUNT)
 
@@ -84,7 +83,7 @@ export function WritingList({ articles }: { articles: WritingItem[] }) {
             onClick={() => setExpanded(true)}
             className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-6 py-3 text-sm font-medium text-zinc-900 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
           >
-            Show more
+            {moreLabel}
           </button>
         </div>
       )}

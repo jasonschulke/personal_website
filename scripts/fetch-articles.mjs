@@ -1,17 +1,17 @@
 /**
- * Fetches articles from the Substack RSS feed and saves them to src/data/articles.json.
+ * Adds new articles from the Substack RSS feed to content/articles, one file each.
  * Run with: node scripts/fetch-articles.mjs
  *
- * If the fetch fails (e.g. in CI where Substack blocks requests), the existing
- * articles.json is left untouched so the build still has data.
+ * Articles already in content/articles (matched by link) are left as they are,
+ * so edits made at /admin are kept. Commit the new files to publish them.
  */
 
-import { writeFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const OUTPUT_PATH = join(__dirname, '..', 'src', 'data', 'articles.json')
+const OUTPUT_DIR = join(__dirname, '..', 'content', 'articles')
 const FEED_URL = 'https://producteducation.substack.com/feed'
 
 function extract(xml, tag) {
@@ -65,16 +65,40 @@ async function main() {
         link: extract(itemXml, 'link'),
         description: cleanDescription(extract(itemXml, 'description')),
         pubDate: extract(itemXml, 'pubDate'),
-        creator: extract(itemXml, 'dc:creator'),
         image,
       }
     })
 
-    writeFileSync(OUTPUT_PATH, JSON.stringify(articles, null, 2) + '\n')
-    console.log(`Wrote ${articles.length} articles to src/data/articles.json`)
+    // Links already saved, read from each file's "link:" line.
+    const known = new Set(
+      readdirSync(OUTPUT_DIR)
+        .filter((file) => file.endsWith('.yml'))
+        .map((file) => readFileSync(join(OUTPUT_DIR, file), 'utf8').match(/^link: "?([^"\n]+)"?$/m)?.[1]),
+    )
+    const today = new Date().toISOString().slice(0, 10)
+    let added = 0
+    for (const article of articles) {
+      if (known.has(article.link)) continue
+      const slug = article.link.match(/\/p\/([^/?#]+)/)?.[1] ?? article.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      const file = join(OUTPUT_DIR, `${slug}.yml`)
+      if (existsSync(file)) continue
+      // JSON strings are valid YAML, which keeps quotes and colons safe.
+      const lines = [
+        `title: ${JSON.stringify(article.title)}`,
+        `link: ${JSON.stringify(article.link)}`,
+        `description: ${JSON.stringify(article.description)}`,
+        `date: ${new Date(article.pubDate).toISOString().slice(0, 10)}`,
+        ...(article.image ? [`image: ${JSON.stringify(article.image)}`] : []),
+        `published: ${today}`,
+        `updated: ${today}`,
+      ]
+      writeFileSync(file, lines.join('\n') + '\n')
+      added++
+    }
+    console.log(`Added ${added} new articles to content/articles`)
   } catch (error) {
     console.warn('Failed to fetch feed:', error.message)
-    console.warn('Keeping existing articles.json')
+    console.warn('Nothing was changed')
   }
 }
 

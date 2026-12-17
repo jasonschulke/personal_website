@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { toColor, type Color } from '@/lib/colors'
 
 // Site-wide settings, page copy, jobs and certifications live in content/ as
 // YAML files. The CMS at /admin edits them; this module reads them at build time.
@@ -62,11 +63,28 @@ export type Site = {
   description: string
   searchSummary: string
   avatar: string
-  email: string
-  github?: string
-  linkedin?: string
-  substack?: string
+  links: SiteLink[]
   updated?: string
+}
+
+// The icons a link can use. Each needs an icon in the code, so adding a new
+// kind means adding it here, in SiteLinks.tsx and in public/admin/config.yml.
+export const LINK_ICONS = ['github', 'linkedin', 'substack', 'x', 'instagram', 'email', 'website'] as const
+export type LinkIcon = (typeof LINK_ICONS)[number]
+
+export type SiteLink = {
+  label: string
+  url: string // as written in the editor
+  href: string // the link itself: an email address becomes mailto:
+  icon: LinkIcon
+}
+
+function siteLink(item: Record<string, unknown>, file: string): SiteLink {
+  const label = text(item, 'label', file)
+  const url = text(item, 'url', file)
+  const icon = LINK_ICONS.find((name) => name === item.icon) ?? (url.includes('@') ? 'email' : 'website')
+  const isEmail = icon === 'email' || url.startsWith('mailto:')
+  return { label, url, icon, href: isEmail && !url.startsWith('mailto:') ? `mailto:${url}` : url }
 }
 
 export function getSite(): Site {
@@ -78,10 +96,7 @@ export function getSite(): Site {
     description: text(data, 'description', file),
     searchSummary: optional(data, 'searchSummary') ?? text(data, 'description', file),
     avatar: text(data, 'avatar', file),
-    email: text(data, 'email', file),
-    github: optional(data, 'github'),
-    linkedin: optional(data, 'linkedin'),
-    substack: optional(data, 'substack'),
+    links: list(data, 'links').map((item, i) => siteLink(item, `${file} link ${i + 1}`)),
     updated: dateString(data.updated),
   }
 }
@@ -92,7 +107,7 @@ export type Testimonial = {
   title?: string
   url?: string
   photo?: string
-  color: 'indigo' | 'rose'
+  color: Color
 }
 
 export type HomePage = {
@@ -125,7 +140,7 @@ export function getHomePage(): HomePage {
       title: optional(item, 'title'),
       url: optional(item, 'url'),
       photo: optional(item, 'photo'),
-      color: item.color === 'rose' ? 'rose' : 'indigo',
+      color: toColor(item.color, 'indigo'),
     })),
     sections: list(data, 'sections').map((item, i) => ({
       heading: text(item, 'heading', `${file} section ${i + 1}`),
@@ -139,8 +154,40 @@ export function getHomePage(): HomePage {
   }
 }
 
+// Page addresses. Each page's address is set in the editor; the old ones keep
+// working as redirects. These names are taken by other parts of the site.
+const RESERVED_ADDRESSES = ['admin', 'images', 'articles', '_next', 'og-image', 'robots', 'sitemap', '404', 'index']
+
+// A page address as a lowercase word or words joined by hyphens, like "work"
+// or "personal-projects". A leading or trailing slash is ignored.
+export function cleanAddress(value: string, file: string): string {
+  const address = value.trim().replace(/^\/+|\/+$/g, '').toLowerCase()
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(address)) {
+    throw new Error(`content/${file}: the address "${value}" should be lowercase letters, numbers and hyphens, like "personal-projects"`)
+  }
+  if (RESERVED_ADDRESSES.includes(address)) {
+    throw new Error(`content/${file}: the address "${address}" is already used by another part of the site`)
+  }
+  return address
+}
+
+function pageAddress(data: Record<string, unknown>, fallback: string, file: string): string {
+  const value = optional(data, 'address')
+  return value ? cleanAddress(value, file) : fallback
+}
+
+// Earlier addresses that should send visitors to the current one. The page's
+// original address is always included once it has been changed.
+function oldAddresses(data: Record<string, unknown>, original: string, file: string): string[] {
+  const current = pageAddress(data, original, file)
+  const listed = strings(data, 'oldAddresses').map((value) => cleanAddress(value, file))
+  return [...new Set([original, ...listed])].filter((address) => address !== current)
+}
+
 export type ExperiencePage = {
   menuLabel: string
+  address: string
+  oldAddresses: string[]
   title: string
   intro: string
   description: string
@@ -154,6 +201,8 @@ export function getExperiencePage(): ExperiencePage {
   const intro = optional(data, 'intro') ?? ''
   return {
     menuLabel: optional(data, 'menuLabel') ?? text(data, 'title', file),
+    address: pageAddress(data, 'experience', file),
+    oldAddresses: oldAddresses(data, 'experience', file),
     title: text(data, 'title', file),
     intro,
     description: optional(data, 'description') ?? intro,
@@ -164,6 +213,8 @@ export function getExperiencePage(): ExperiencePage {
 
 export type ProjectsPage = {
   menuLabel: string
+  address: string
+  oldAddresses: string[]
   title: string
   intro: string
   description: string
@@ -171,6 +222,7 @@ export type ProjectsPage = {
   writingIntro: string
   allFilterLabel: string
   writingFilterLabel: string
+  writingMoreLabel: string
   updated?: string
 }
 
@@ -180,6 +232,8 @@ export function getProjectsPage(): ProjectsPage {
   const intro = optional(data, 'intro') ?? ''
   return {
     menuLabel: optional(data, 'menuLabel') ?? text(data, 'title', file),
+    address: pageAddress(data, 'projects', file),
+    oldAddresses: oldAddresses(data, 'projects', file),
     title: text(data, 'title', file),
     intro,
     description: optional(data, 'description') ?? intro,
@@ -187,6 +241,7 @@ export function getProjectsPage(): ProjectsPage {
     writingIntro: optional(data, 'writingIntro') ?? '',
     allFilterLabel: optional(data, 'allFilterLabel') ?? 'All',
     writingFilterLabel: optional(data, 'writingFilterLabel') ?? 'Writing',
+    writingMoreLabel: optional(data, 'writingMoreLabel') ?? 'Show more',
     updated: dateString(data.updated),
   }
 }
@@ -272,12 +327,92 @@ export function getCertifications(): Certification[] {
 
 export type NavItem = { href: string; label: string }
 
+// Where the Experience and Projects pages are, from each page's "Address".
+export type Paths = { experience: string; projects: string }
+
+export function getPaths(): Paths {
+  const experience = getExperiencePage().address
+  const projects = getProjectsPage().address
+  if (experience === projects) {
+    throw new Error(`content/pages: the Experience and Projects pages both use the address "${experience}"`)
+  }
+  return { experience: `/${experience}`, projects: `/${projects}` }
+}
+
 // The menu at the top and bottom of every page. The labels are each page's
-// "Menu label"; the addresses are fixed because each page is code.
+// "Menu label" and the addresses each page's "Address".
 export function getNavigation(): NavItem[] {
+  const paths = getPaths()
   return [
     { href: '/', label: getHomePage().menuLabel },
-    { href: '/experience', label: getExperiencePage().menuLabel },
-    { href: '/projects', label: getProjectsPage().menuLabel },
+    { href: paths.experience, label: getExperiencePage().menuLabel },
+    { href: paths.projects, label: getProjectsPage().menuLabel },
   ]
+}
+
+// Tags and badges for projects, from content/lists.yml.
+export type BadgeStyle = {
+  id: string
+  label: string // on project cards
+  pageLabel: string // on the project's own page
+  color: Color
+  upcoming: boolean // cards with this badge go in the row above the main grid
+}
+
+export type Lists = { tags: string[]; badges: BadgeStyle[] }
+
+let listsCache: Lists | null = null
+
+export function getLists(): Lists {
+  if (!listsCache) {
+    const file = 'lists.yml'
+    const data = readYaml(file)
+    const tags = [...new Set(list(data, 'tags').map((item, i) => text(item, 'name', `${file} tag ${i + 1}`)))]
+    const badges = list(data, 'badges').map((item, i) => {
+      const where = `${file} badge ${i + 1}`
+      const label = text(item, 'label', where)
+      return {
+        id: optional(item, 'id') ?? label,
+        label,
+        pageLabel: optional(item, 'pageLabel') ?? label,
+        color: toColor(item.color, 'indigo'),
+        upcoming: item.upcoming === true,
+      }
+    })
+    listsCache = { tags, badges }
+  }
+  return listsCache
+}
+
+// Articles in the Writing list on the Projects page, newest first.
+export type Article = {
+  slug: string
+  title: string
+  link: string
+  description: string
+  date: string // YYYY-MM-DD
+  image?: string
+  published?: string
+  updated?: string
+}
+
+export function getArticles(): Article[] {
+  return readFolder('articles')
+    .filter(({ data }) => data.hidden !== true)
+    .map(({ slug, data }) => {
+      const file = `articles/${slug}.yml`
+      const date = dateString(data.date)
+      if (!date) throw new Error(`content/${file}: "date" should look like 2026-07-14`)
+      return {
+        slug,
+        title: text(data, 'title', file),
+        link: text(data, 'link', file),
+        description: optional(data, 'description') ?? '',
+        date,
+        image: optional(data, 'image'),
+        published: dateString(data.published),
+        updated: dateString(data.updated),
+      }
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
 }

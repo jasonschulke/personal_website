@@ -15,7 +15,7 @@ Next.js (static export), React, TypeScript, and Tailwind CSS, based on the Tailw
 ```bash
 npm install
 npm run dev                        # http://localhost:3000
-node scripts/fetch-articles.mjs    # refresh the Writing list from Substack
+node scripts/fetch-articles.mjs    # add new Substack posts to the Writing list
 ```
 
 ## Editing
@@ -25,15 +25,21 @@ Everything on the site's pages lives in `content/`. Edit it in the browser at [j
 | Content | Files |
 |---|---|
 | Home page text, photo, testimonials and sections | `content/pages/home.yml` |
-| Experience and Projects page text | `content/pages/experience.yml`, `content/pages/projects.yml` |
-| Name, tagline, description, profile photo, email and social links | `content/site.yml` |
+| Experience and Projects page text and addresses | `content/pages/experience.yml`, `content/pages/projects.yml` |
+| Project tags and badges (Soon, Pilot) | `content/lists.yml` |
+| Name, tagline, description, profile photo and home page links | `content/site.yml` |
 | Jobs (Experience page, and Recent Work on the home page) | `content/jobs/*.yml` |
 | Certifications (Experience page, and the home page card) | `content/certifications/*.yml` |
 | Projects | `content/projects/*.md` |
+| Writing (Substack articles on the Projects page) | `content/articles/*.yml` |
 
 Images for pages, jobs and certifications go in `public/images/site/`. Every entry has a **Published** date and a **Last updated** date that the editor sets on each save; the sitemap uses the last updated dates, and neither is shown on the pages. A project with **Hide from the site** turned on is left off the site.
 
-Writing comes from the Substack feed (run `node scripts/fetch-articles.mjs` to refresh it), and the menu, the 404 page and the Zapier or Make calculator are code.
+`node scripts/fetch-articles.mjs` adds new Substack posts to `content/articles/` and leaves the ones already there alone. The 404 page, the Zapier or Make calculator, the list of colors and the list of link icons are code.
+
+### Page addresses
+
+The Experience and Projects pages, and each project, have an `address` that can be changed in the editor. The old address keeps working: the build makes a small page there that sends visitors to the new one, and `oldAddresses` lists any earlier ones to keep. The home page is always `/`, and the Zapier or Make calculator keeps the address of its folder.
 
 ### Projects
 
@@ -42,7 +48,8 @@ Each project is a Markdown file in `content/projects/`: settings at the top, the
 - `## Heading` starts a section. A list under **Tech Stack** becomes tags; under **What I Learned** it becomes check marks.
 - `![Alt text](/images/projects/x.webp "Caption")` is a captioned screenshot. Add `#medium`, `#phone` or `#natural` to the path to show it smaller or at its own size.
 - A list where every item starts with `**Label:**` becomes a settings panel. A code block with a language is shown as code; without one it's a diagram box.
-- `page: none` makes a card with no page. `page: custom` means the page is code in `src/app/projects/<slug>/` (only the Zapier or Make calculator).
+- `page: none` makes a card with no page. `page: custom` means the page is code in `src/app/[section]/<slug>/` (only the Zapier or Make calculator).
+- `tag` and `badge` pick from `content/lists.yml`. `accent` is one of 17 colors (see `src/lib/colors.ts`).
 - Link previews use `public/images/og/<slug>.jpg` (1200x630) when it exists, and `public/og-image.png` otherwise.
 
 ## Connect

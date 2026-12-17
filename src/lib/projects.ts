@@ -1,15 +1,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { type Color, toColor } from '@/lib/colors'
+import { cleanAddress, getLists, getPaths, type BadgeStyle } from '@/lib/content'
 
 // Project entries live in content/projects/<slug>.md. The CMS at /admin edits
 // these files; this module reads them for the projects page, the project
 // pages, and the sitemap.
 
-export const PROJECT_TAGS = ['Apps', 'Tools', 'Hardware'] as const
-export type ProjectTag = (typeof PROJECT_TAGS)[number]
-export type Accent = 'indigo' | 'amber' | 'orange'
-export type Badge = 'soon' | 'pilot'
+// Tags and badges are lists in content/lists.yml, edited at /admin under
+// "Pages and site settings". A tag or badge that isn't in the list is ignored.
+export type Accent = Color
 
 // markdown: the page is built from the entry's body.
 // custom: the page is code in src/app/projects/<slug>/ and only the card comes from here.
@@ -27,8 +28,10 @@ export type Project = {
   updated?: string // YYYY-MM-DD of the last edit; used in the sitemap, not shown
   hidden: boolean // kept off the site while true
   month: string // "November 2026"
-  tag?: ProjectTag
-  badge?: Badge
+  address: string // the last part of the page's URL; the file name unless changed
+  oldAddresses: string[] // earlier addresses that redirect to this one
+  tag?: string
+  badge?: BadgeStyle
   cover?: string
   icon?: string
   intro: string
@@ -67,10 +70,18 @@ function readProject(file: string): Project {
   const date = toDateString(data.date, `content/projects/${file}`)
   const [year, month] = date.split('-').map(Number)
   const description = optional(data.description) ?? optional(data.summary) ?? ''
-  const tag = PROJECT_TAGS.find((t) => t === data.tag)
-  const badge = data.badge === 'soon' || data.badge === 'pilot' ? data.badge : undefined
-  const accent: Accent = data.accent === 'amber' || data.accent === 'orange' ? data.accent : 'indigo'
+  const lists = getLists()
+  const tag = lists.tags.find((t) => t === data.tag)
+  const badge = lists.badges.find((b) => b.id === data.badge)
+  const accent: Accent = toColor(data.accent, 'indigo')
   const page: PageKind = data.page === 'custom' || data.page === 'none' ? data.page : 'markdown'
+  // A page that is code lives in a folder named after the file, so its address can't change.
+  const where = `projects/${file}`
+  const address = page !== 'custom' && optional(data.address) ? cleanAddress(optional(data.address)!, where) : slug
+  const listed = Array.isArray(data.oldAddresses)
+    ? data.oldAddresses.filter((v): v is string => typeof v === 'string' && v.trim() !== '').map((v) => cleanAddress(v, where))
+    : []
+  const oldAddresses = [...new Set([slug, ...listed])].filter((a) => a !== address)
 
   return {
     slug,
@@ -83,6 +94,8 @@ function readProject(file: string): Project {
     updated: optionalDate(data.updated),
     hidden: data.hidden === true,
     month: `${MONTHS[month - 1]} ${year}`,
+    address,
+    oldAddresses,
     tag,
     badge,
     cover: optional(data.cover),
@@ -110,6 +123,16 @@ export function getAllProjects(): Project[] {
       .map(readProject)
       .filter((project) => !project.hidden)
       .sort((a, b) => b.date.localeCompare(a.date))
+    const taken = new Map<string, string>()
+    for (const project of cached) {
+      for (const address of [project.address, ...project.oldAddresses]) {
+        const other = taken.get(address)
+        if (other && other !== project.slug) {
+          throw new Error(`content/projects: "${project.slug}" and "${other}" both use the address "${address}"`)
+        }
+        taken.set(address, project.slug)
+      }
+    }
   }
   return cached
 }
@@ -118,8 +141,12 @@ export function getProject(slug: string): Project | undefined {
   return getAllProjects().find((project) => project.slug === slug)
 }
 
+export function getProjectByAddress(address: string): Project | undefined {
+  return getAllProjects().find((project) => project.address === address)
+}
+
 export function projectHref(project: Project): string | undefined {
-  return project.page === 'none' ? undefined : `/projects/${project.slug}`
+  return project.page === 'none' ? undefined : `${getPaths().projects}/${project.address}`
 }
 
 // Link-preview image: a JPG made for sharing if there is one, since some apps

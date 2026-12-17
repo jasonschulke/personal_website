@@ -3,8 +3,17 @@ tagline: Operations & CX Leader
 description: I design operational and customer-facing systems for complex products, focusing on reducing friction, improving clarity, and enabling better decisions at scale.
 searchSummary: Operations and CX Leader designing operational and customer-facing systems for complex products.
 avatar: /images/site/jason.png
-email: jasonschulke@gmail.com
-github: https://github.com/jasonschulke
-linkedin: https://linkedin.com/in/jasonschulke
-substack: https://producteducation.substack.com
+links:
+  - label: GitHub
+    url: https://github.com/jasonschulke
+    icon: github
+  - label: LinkedIn
+    url: https://linkedin.com/in/jasonschulke
+    icon: linkedin
+  - label: Substack
+    url: https://producteducation.substack.com
+    icon: substack
+  - label: Email
+    url: jasonschulke@gmail.com
+    icon: email
 updated: '2026-09-16'

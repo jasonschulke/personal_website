@@ -38,39 +38,12 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Zapier vs Make Pricing Calculator',
-  description:
-    'Compare Zapier and Make pricing to find the cheapest automation platform for your workflows.',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Any',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  featureList: [
-    'Compare Zapier and Make pricing',
-    'Convert Zapier tasks to Make operations',
-    'Find the best value automation plan',
-    'Side-by-side plan comparison',
-  ],
-}
-
 export default function ZapierOrMakeLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {children}
-    </>
+    <>{children}</>
   )
 }

@@ -1,27 +1,14 @@
 import { type Metadata } from 'next'
-import { notFound } from 'next/navigation'
 import { Container } from '@/components/Container'
 import { ProjectBody, ProjectImage, ProjectIntro } from '@/components/ProjectMarkdown'
 import { pageMetadata } from '@/lib/metadata'
-import { getAllProjects, getProject, shareImage } from '@/lib/projects'
+import { badgeClasses } from '@/lib/colors'
+import { shareImage, type Project } from '@/lib/projects'
 
-// Every entry in content/projects with a Markdown page gets a page here.
-// Projects whose page is still code (page: custom) have their own folder,
-// which takes priority over this route.
+// A project's own page, built from the Markdown below its fields in
+// content/projects. The route is app/[section]/[slug].
 
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return getAllProjects()
-    .filter((project) => project.page === 'markdown')
-    .map((project) => ({ slug: project.slug }))
-}
-
-type Props = { params: Promise<{ slug: string }> }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = getProject((await params).slug)
-  if (!project) return {}
+export function projectMetadata(project: Project): Metadata {
   const image = shareImage(project)
   return pageMetadata({
     title: project.title,
@@ -30,16 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-const badgeStyles = {
-  soon: { label: 'Coming Soon', className: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' },
-  pilot: { label: 'Pilot', className: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
-}
-
-export default async function ProjectPage({ params }: Props) {
-  const project = getProject((await params).slug)
-  if (!project || project.page !== 'markdown') notFound()
-
-  const badge = project.badge ? badgeStyles[project.badge] : null
+export function ProjectView({ project }: { project: Project }) {
+  const badge = project.badge
 
   return (
     <Container className="mt-9 sm:mt-16">
@@ -50,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.name}
           </h1>
           {badge && (
-            <span className={`rounded-full px-3 py-1 text-sm font-medium ${badge.className}`}>{badge.label}</span>
+            <span className={`rounded-full px-3 py-1 text-sm font-medium ${badgeClasses[badge.color]}`}>{badge.pageLabel}</span>
           )}
         </div>
         <ProjectIntro markdown={project.intro} accent={project.accent} />

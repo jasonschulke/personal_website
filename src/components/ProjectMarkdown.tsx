@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { lexer, type Token, type Tokens } from 'marked'
 import { imageSize } from '@/lib/imageSize'
-import { type Accent } from '@/lib/projects'
+import { type Color as Accent, accentClasses } from '@/lib/colors'
 
 // Turns a project entry's Markdown into the same building blocks the hand-built
 // project pages used. A few conventions keep the Markdown plain:
@@ -15,26 +15,7 @@ import { type Accent } from '@/lib/projects'
 // - Under "Links", a paragraph of only links becomes buttons.
 // Raw HTML is shown as plain text, never run.
 
-const accents = {
-  indigo: {
-    link: 'text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300',
-    bullet: 'text-indigo-500',
-    th: 'text-indigo-600 dark:text-indigo-400',
-    pill: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-  },
-  amber: {
-    link: 'text-amber-700 hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300',
-    bullet: 'text-amber-600',
-    th: 'text-amber-700 dark:text-amber-400',
-    pill: 'bg-amber-700/10 text-amber-700 dark:text-amber-400',
-  },
-  orange: {
-    link: 'text-orange-700 hover:text-orange-600 dark:text-orange-400 dark:hover:text-orange-300',
-    bullet: 'text-orange-600',
-    th: 'text-orange-700 dark:text-orange-400',
-    pill: 'bg-orange-700/10 text-orange-700 dark:text-orange-400',
-  },
-} satisfies Record<Accent, Record<string, string>>
+const accents = accentClasses
 
 const screenshotSizes = {
   wide: 'mx-auto w-full rounded-2xl',
